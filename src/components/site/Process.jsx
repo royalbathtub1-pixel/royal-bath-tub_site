@@ -9,7 +9,7 @@ export default function Process() {
           <div>
             <p className="eyebrow">05 · Order flow</p>
             <h2 className="mt-5 max-w-xl text-[clamp(2.2rem,4.4vw,4rem)] leading-[0.92]">
-              Five steps, 20-day delivery.
+              Five steps, 20 working days.
             </h2>
           </div>
           <p className="max-w-[330px] text-[14px] leading-relaxed text-muted-foreground">

@@ -242,8 +242,8 @@ export const STEPS = [
   },
   {
     index: "05",
-    title: "20-day delivery",
-    body: "Delivered nationwide across Pakistan in 20 days. Freight charges are separate and quoted by delivery address. Installation is not provided.",
+    title: "20 working days delivery",
+    body: "20 working days total delivery time across Pakistan. Freight charges are separate and quoted by delivery address. Installation is not provided.",
   },
 ];
 

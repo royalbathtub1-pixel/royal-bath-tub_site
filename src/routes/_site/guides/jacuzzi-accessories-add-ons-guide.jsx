@@ -43,7 +43,7 @@ export const Route = createFileRoute("/_site/guides/jacuzzi-accessories-add-ons-
         {
           h: "Finish customization",
           p: [
-            "For Jacuzzi models, Glossy White is included in the base variant. Glossy Black finish customization is available as an option, with its surcharge confirmed directly on WhatsApp.",
+            "For Jacuzzi models, Glossy White is included in the base variant. Glossy Black finish — additional PKR 20,000+; final surcharge confirmed on WhatsApp.",
           ],
         },
         {

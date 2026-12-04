@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { toast } from "sonner";
 import { Image } from "@/components/ui/image";
@@ -10,6 +10,7 @@ import {
   finishesFor,
   calculateConfigPrice,
   EXTRA_JET_PRICE,
+  GLOSSY_BLACK_NOTICE,
   MAX_TOTAL_JETS,
 } from "@/lib/pricing";
 import { pkr } from "@/lib/format";
@@ -27,7 +28,8 @@ export default function Studio() {
   const [finish, setFinish] = useState("white");
   const [extraJets, setExtraJets] = useState(0);
   const [addons, setAddons] = useState([]);
-  const { add } = useCart();
+  const { add, count } = useCart();
+  const navigate = useNavigate();
 
   const design = SHORTLIST.find((d) => d.slug === slug) || SHORTLIST[0];
   const img = resolveProductImage(useProductImages(), design.slug);
@@ -54,7 +56,12 @@ export default function Studio() {
       extraJets: design.isJacuzzi ? extraJets : 0,
       qty: 1,
     });
-    toast.success(`${design.name} added to your enquiry bag`);
+    toast.success(`${design.name} added to your enquiry bag`, {
+      action: {
+        label: "Open Bag",
+        onClick: () => navigate({ to: "/bag" }),
+      },
+    });
   }
 
   const waHref = buildProductWhatsAppUrl(design, { finish, addons, extraJets }, 1);
@@ -150,7 +157,7 @@ export default function Studio() {
               </div>
               {calc.hasUnconfirmedFinish && (
                 <p className="mt-2 text-[12px] text-muted-foreground">
-                  Glossy Black surcharge is confirmed on WhatsApp.
+                  {GLOSSY_BLACK_NOTICE}
                 </p>
               )}
             </div>
@@ -222,7 +229,7 @@ export default function Studio() {
             <div className="flex items-end justify-between gap-4">
               <div>
                 <p className="meta">
-                  {calc.hasUnconfirmedFinish ? "Confirmed subtotal" : "Your configuration"}
+                  {calc.hasUnconfirmedFinish ? "Min. starting estimate" : "Your configuration"}
                 </p>
                 <p className="mt-2 text-[13px] text-muted-foreground">
                   {design.dims}
@@ -233,7 +240,7 @@ export default function Studio() {
               </div>
               <div className="text-right">
                 <p className="font-display text-[26px] leading-none tracking-[-0.03em]">
-                  {pkr(calc.confirmedUnitTotal)}
+                  {pkr(calc.hasUnconfirmedFinish ? calc.minEstimatedUnitTotal : calc.confirmedUnitTotal)}
                   {calc.hasUnconfirmedFinish ? "+" : ""}
                 </p>
               </div>
@@ -252,7 +259,7 @@ export default function Studio() {
                 Add to Bag
               </button>
             </div>
-            <div className="mt-3">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
               <Link
                 to="/designs/$slug"
                 params={{ slug: design.slug }}
@@ -260,6 +267,14 @@ export default function Studio() {
               >
                 Full specifications →
               </Link>
+              {count > 0 && (
+                <Link
+                  to="/bag"
+                  className="font-mono text-[11px] uppercase tracking-[0.16em] text-foreground underline underline-offset-4"
+                >
+                  Open Bag ({count}) →
+                </Link>
+              )}
             </div>
           </div>
         </div>

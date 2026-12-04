@@ -16,7 +16,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Factory-direct bathtubs and Jacuzzis manufactured in Lahore, Pakistan. 32 active moulds with 20-day nationwide delivery.",
+          "Factory-direct bathtubs and Jacuzzis manufactured in Lahore, Pakistan. 32 active moulds with 20 working days total delivery time.",
       },
       { name: "theme-color", content: "#F9F9F7" },
     ],

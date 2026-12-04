@@ -35,7 +35,7 @@ export const Route = createFileRoute("/_site/guides/straight-jacuzzi-buying-guid
         {
           h: "Optional upgrades & finishes",
           p: [
-            "You can customize any rectangular Jacuzzi with up to 2 additional jets (Rs. 6,000 each, maximum 6 total jets), a Jacuzzi light (Rs. 7,000), and an air-bubble system (Rs. 50,000). Glossy White is included in the base variant; Glossy Black finish customization is confirmed on WhatsApp.",
+            "You can customize any rectangular Jacuzzi with up to 2 additional jets (Rs. 6,000 each, maximum 6 total jets), a Jacuzzi light (Rs. 7,000), and an air-bubble system (Rs. 50,000). Glossy White is included in the base variant; Glossy Black finish — additional PKR 20,000+; final surcharge confirmed on WhatsApp.",
           ],
         },
         {

@@ -23,7 +23,15 @@ export const Route = createFileRoute("/_site/bag")({
 });
 
 function BagPage() {
-  const { items, confirmedSubtotal, hasUnconfirmedFinish, setQty, remove, clear } = useCart();
+  const {
+    items,
+    confirmedSubtotal,
+    minEstimatedSubtotal,
+    hasUnconfirmedFinish,
+    setQty,
+    remove,
+    clear,
+  } = useCart();
   const [copied, setCopied] = useState(false);
 
   if (items.length === 0) {
@@ -112,15 +120,20 @@ function BagPage() {
 
             <div className="mt-6 space-y-2.5 border-t border-border pt-5">
               <div className="flex justify-between text-[14px] font-medium">
-                <span>
-                  {hasUnconfirmedFinish ? "Confirmed subtotal" : "Total"}
-                </span>
+                <span>{hasUnconfirmedFinish ? "Base & accessories" : "Total"}</span>
                 <span>{pkr(confirmedSubtotal)}</span>
               </div>
               {hasUnconfirmedFinish && (
-                <p className="text-[12px] leading-relaxed text-muted-foreground">
-                  Excludes Glossy Black finish surcharge, which is confirmed on WhatsApp.
-                </p>
+                <>
+                  <div className="flex justify-between text-[14px] font-medium text-foreground">
+                    <span>Min. starting estimate</span>
+                    <span>{pkr(minEstimatedSubtotal)}+</span>
+                  </div>
+                  <p className="text-[12px] leading-relaxed text-muted-foreground">
+                    Glossy Black finish — additional PKR 20,000+; final surcharge confirmed on
+                    WhatsApp.
+                  </p>
+                </>
               )}
               <p className="text-[12px] leading-relaxed text-muted-foreground">
                 Delivery charges are separate and depend on your delivery address.

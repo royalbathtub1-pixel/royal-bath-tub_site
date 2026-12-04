@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { Clock, ShieldCheck, Truck, Layers, Copy, Check } from "lucide-react";
 import { Image } from "@/components/ui/image";
@@ -12,7 +12,7 @@ import {
   finishesFor,
   calculateConfigPrice,
   EXTRA_JET_PRICE,
-  MAX_EXTRA_JETS,
+  GLOSSY_BLACK_NOTICE,
   MAX_TOTAL_JETS,
 } from "@/lib/pricing";
 import { pkr } from "@/lib/format";
@@ -26,7 +26,7 @@ import { buildProductWhatsAppUrl, formatProductOrderText } from "@/lib/whatsapp"
 import JsonLd from "@/components/site/JsonLd";
 
 const TRUST = [
-  { Icon: Clock, k: BUSINESS.deliveryDays, v: "Total delivery nationwide" },
+  { Icon: Clock, k: BUSINESS.deliveryDays, v: "Total delivery time" },
   { Icon: ShieldCheck, k: "2-year warranty", v: "Excluding the motor" },
   { Icon: Truck, k: "Freight separate", v: "Quoted by delivery address" },
   { Icon: Layers, k: BUSINESS.sheetThickness, v: "Sanitary acrylic sheet" },
@@ -66,7 +66,8 @@ function DesignPage() {
   const [addons, setAddons] = useState([]);
   const [extraJets, setExtraJets] = useState(0);
   const [copied, setCopied] = useState(false);
-  const { add } = useCart();
+  const { add, count } = useCart();
+  const navigate = useNavigate();
   const img = resolveProductImage(useProductImages(), design.slug);
 
   // Reset configuration when navigating between models.
@@ -82,6 +83,7 @@ function DesignPage() {
   const availableFinishes = finishesFor(design);
   const calc = calculateConfigPrice(design, { finish, addons, extraJets });
   const confirmedTotal = calc.confirmedUnitTotal * qty;
+  const minEstimatedTotal = calc.minEstimatedUnitTotal * qty;
 
   const related = DESIGNS.filter(
     (d) => d.collection === design.collection && d.slug !== design.slug
@@ -99,7 +101,12 @@ function DesignPage() {
       extraJets: design.isJacuzzi ? extraJets : 0,
       qty,
     });
-    toast.success(`${design.name} added to your enquiry bag`);
+    toast.success(`${design.name} added to your enquiry bag`, {
+      action: {
+        label: "Open Bag",
+        onClick: () => navigate({ to: "/bag" }),
+      },
+    });
   }
 
   const waHref = buildProductWhatsAppUrl(design, { finish, addons, extraJets }, qty);
@@ -261,7 +268,7 @@ function DesignPage() {
                   </div>
                   <p className="mt-2 text-[12px] text-muted-foreground">
                     {calc.hasUnconfirmedFinish
-                      ? "Glossy Black finish surcharge is confirmed on WhatsApp."
+                      ? GLOSSY_BLACK_NOTICE
                       : "Glossy White is included in the base price."}
                   </p>
                 </div>
@@ -371,12 +378,15 @@ function DesignPage() {
                     </div>
                   )}
                   <div className="flex justify-between border-t border-border pt-2 text-[14px] font-medium">
-                    <span>{calc.hasUnconfirmedFinish ? "Confirmed per unit" : "Per unit"}</span>
-                    <span>
-                      {pkr(calc.confirmedUnitTotal)}
-                      {calc.hasUnconfirmedFinish ? " + finish quote" : ""}
-                    </span>
+                    <span>{calc.hasUnconfirmedFinish ? "Base & accessories" : "Per unit"}</span>
+                    <span>{pkr(calc.confirmedUnitTotal)}</span>
                   </div>
+                  {calc.hasUnconfirmedFinish && (
+                    <div className="flex justify-between text-[13px] text-foreground">
+                      <span>Min. starting estimate (incl. PKR 20,000+ Black)</span>
+                      <span className="font-medium">{pkr(calc.minEstimatedUnitTotal)}+</span>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -407,7 +417,7 @@ function DesignPage() {
                     rel="noopener noreferrer"
                     className="btn flex-1 bg-[#25D366] text-center text-white hover:bg-[#1ebe5d]"
                   >
-                    Order on WhatsApp · {pkr(confirmedTotal)}
+                    Order on WhatsApp · {pkr(calc.hasUnconfirmedFinish ? minEstimatedTotal : confirmedTotal)}
                     {calc.hasUnconfirmedFinish ? "+" : ""}
                   </a>
                 </div>
@@ -432,11 +442,21 @@ function DesignPage() {
                     </span>
                   </button>
                 </div>
+
+                {count > 0 && (
+                  <Link
+                    to="/bag"
+                    className="flex w-full items-center justify-between rounded-full border border-border bg-secondary/40 px-5 py-3 text-[12px] uppercase tracking-[0.14em] text-foreground transition-colors hover:border-foreground"
+                  >
+                    <span>Enquiry bag ({count} {count === 1 ? "item" : "items"})</span>
+                    <span>Open Bag →</span>
+                  </Link>
+                )}
               </div>
 
               <p className="mt-3 text-[12px] leading-relaxed text-muted-foreground">
-                20-day delivery across Pakistan. Delivery charges are separate and quoted by your
-                city/address on WhatsApp. Installation is not provided.
+                {BUSINESS.deliveryDays} total delivery time across Pakistan. Delivery charges are
+                separate and depend on your address. Installation is not provided.
               </p>
 
               <div className="mt-9 grid grid-cols-2 gap-px border-t border-border bg-border">

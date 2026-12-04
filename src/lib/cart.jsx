@@ -78,12 +78,17 @@ export function CartProvider({ children }) {
     const resolvedItems = resolveBagLines(items);
     const count = resolvedItems.reduce((n, i) => n + i.qty, 0);
     const confirmedSubtotal = resolvedItems.reduce((n, i) => n + i.lineConfirmedTotal, 0);
+    const minEstimatedSubtotal = resolvedItems.reduce(
+      (n, i) => n + i.calc.minEstimatedUnitTotal * i.qty,
+      0
+    );
     const hasUnconfirmedFinish = resolvedItems.some((i) => i.calc.hasUnconfirmedFinish);
 
     return {
       items: resolvedItems,
       count,
       confirmedSubtotal,
+      minEstimatedSubtotal,
       hasUnconfirmedFinish,
       add(input) {
         const design = getDesign(input.slug);

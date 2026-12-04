@@ -8,7 +8,7 @@ export const Route = createFileRoute("/_site/guides/delivery-and-ordering-guide"
     pageMeta({
       title: "Delivery & Ordering Guide",
       description:
-        "How to order a Royal Bath Tub on WhatsApp, 20-day nationwide delivery, address-dependent freight quotes, and our no-installation policy.",
+        "How to order a Royal Bath Tub on WhatsApp, 20 working days total delivery time, address-dependent freight quotes, and our no-installation policy.",
       path: "/guides/delivery-and-ordering-guide",
     }),
   component: () => (
@@ -33,9 +33,9 @@ export const Route = createFileRoute("/_site/guides/delivery-and-ordering-guide"
           ],
         },
         {
-          h: "20-day delivery & separate freight",
+          h: "20 working days delivery & separate freight",
           p: [
-            `Total delivery time is ${BUSINESS.deliveryDays}. Delivery is available nationwide across Pakistan.`,
+            `${BUSINESS.deliveryDays} total delivery time. Delivery is available nationwide across Pakistan.`,
             "Delivery charges are separate from the product price and depend on your delivery address. Share your city and address on WhatsApp so we can provide the applicable freight quotation.",
           ],
         },

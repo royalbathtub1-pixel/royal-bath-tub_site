@@ -61,7 +61,7 @@ const GUIDES = [
     slug: "delivery-and-ordering-guide",
     title: "Delivery & ordering guide",
     excerpt:
-      "How WhatsApp ordering works, the 20-day delivery timeline, and address-dependent nationwide freight.",
+      "How WhatsApp ordering works, 20 working days total delivery time, and address-dependent nationwide freight.",
   },
   {
     slug: "jacuzzi-accessories-add-ons-guide",

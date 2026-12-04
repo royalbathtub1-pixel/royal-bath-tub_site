@@ -60,7 +60,7 @@ const FAQS = [
   },
   {
     q: "What finishes are available?",
-    a: "For Jacuzzi-capable models, Glossy White is included in the base price and Glossy Black is available as a customization option with its surcharge confirmed on WhatsApp.",
+    a: "For Jacuzzi-capable models, Glossy White is included in the base price and Glossy Black finish — additional PKR 20,000+; final surcharge confirmed on WhatsApp.",
   },
   {
     q: "Do you have a showroom?",
@@ -75,7 +75,7 @@ function FaqPage() {
       <PageIntro
         eyebrow="Help"
         title="Questions, answered."
-        body={`Ordering on WhatsApp, 20-day delivery, freight, warranty, and specifications for Royal Bath Tub. Message us on ${WHATSAPP_NUMBER} if you need help.`}
+        body={`Ordering on WhatsApp, 20 working days total delivery time, freight, warranty, and specifications for Royal Bath Tub. Message us on ${WHATSAPP_NUMBER} if you need help.`}
       />
 
       <div className="shell pb-24 lg:pb-32">

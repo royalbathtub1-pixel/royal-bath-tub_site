@@ -17,7 +17,7 @@ export const Route = createFileRoute("/_site/")({
     pageMeta({
       title: "Royal Bath Tub | Jacuzzi & Bathtub Manufacturer in Lahore Since 2009",
       description:
-        "Factory-direct manufacturer of 32 Jacuzzi and freestanding bathtub moulds in Lahore, Pakistan. 3 mm acrylic sheet, 20-day nationwide delivery, and 2-year warranty excluding motor.",
+        "Factory-direct manufacturer of 32 Jacuzzi and freestanding bathtub moulds in Lahore, Pakistan. 3 mm acrylic sheet, 20 working days total delivery time, and 2-year warranty excluding motor.",
       path: "/",
     }),
   component: Home,

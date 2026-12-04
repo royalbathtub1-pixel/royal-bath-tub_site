@@ -6,6 +6,8 @@ import { COLLECTIONS, DESIGNS, getDesign } from "@/lib/designs";
 import {
   ADDONS,
   EXTRA_JET_PRICE,
+  GLOSSY_BLACK_MIN_SURCHARGE,
+  GLOSSY_BLACK_NOTICE,
   MAX_EXTRA_JETS,
   MAX_TOTAL_JETS,
   addonsFor,
@@ -137,6 +139,8 @@ describe("Canonical catalogue & pricing", () => {
     expect(calc.extraJetsTotal).toBe(12000);
     expect(calc.addonsTotal).toBe(57000);
     expect(calc.confirmedUnitTotal).toBe(253000 + 12000 + 57000);
+    expect(calc.finishMinSurcharge).toBe(GLOSSY_BLACK_MIN_SURCHARGE);
+    expect(calc.minEstimatedUnitTotal).toBe(253000 + 12000 + 57000 + 20000);
     expect(calc.hasUnconfirmedFinish).toBe(true);
   });
 
@@ -180,10 +184,11 @@ describe("WhatsApp & enquiry bag", () => {
     const text = formatProductOrderText(elite, { finish: "black", addons: ["light"], extraJets: 1 }, 2);
     expect(text).toContain("Elite");
     expect(text).toContain("72 × 42 in");
-    expect(text).toContain("Glossy Black");
+    expect(text).toContain(GLOSSY_BLACK_NOTICE);
     expect(text).toContain("4 base + 1 additional = 5 total");
     expect(text).toContain("Jacuzzi light");
-    expect(text).toContain("20 days nationwide");
+    expect(text).toContain("20 working days total delivery time");
+    expect(text).toContain("Minimum starting estimate");
     expect(buildProductWhatsAppUrl(elite, {}, 1)).toContain("https://wa.me/923394777477?text=");
 
     const bagLines = resolveBagLines([
@@ -193,7 +198,8 @@ describe("WhatsApp & enquiry bag", () => {
     const bagText = formatBagOrderText(bagLines);
     expect(bagText).toContain("Victoria");
     expect(bagText).toContain("Luna");
-    expect(bagText).toContain("price confirmation required");
+    expect(bagText).toContain(GLOSSY_BLACK_NOTICE);
+    expect(bagText).toContain("Minimum starting estimate");
     expect(buildBagWhatsAppUrl(bagLines)).toContain("https://wa.me/923394777477?text=");
   });
 });
@@ -255,6 +261,8 @@ describe("SEO, structured data & content hygiene", () => {
       /half\s+the\s+showroom/i,
       /VITE_CRM_API_KEY/,
       /bank\s+alfalah/i,
+      /\b20\s+days\b/i,
+      /\b20-day\b/i,
     ];
 
     for (const file of files) {
@@ -264,6 +272,10 @@ describe("SEO, structured data & content hygiene", () => {
         expect(content, `${pattern} found in ${file}`).not.toMatch(pattern);
       }
     }
+
+    expect(BUSINESS.deliveryDays).toBe("20 working days");
+    const indexCss = fs.readFileSync(path.join(root, "src", "index.css"), "utf8");
+    expect(indexCss).toContain(".btn-outline");
 
     const robots = fs.readFileSync(path.join(root, "public", "robots.txt"), "utf8");
     expect(robots).not.toMatch(/Disallow:\s*\/bag/i);

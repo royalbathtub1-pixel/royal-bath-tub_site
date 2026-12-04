@@ -29,7 +29,7 @@ export const Route = createFileRoute("/_site/guides/corner-jacuzzi-buying-guide"
           h: "Standard 4-jet specification & upgrades",
           p: [
             "All 16 corner Jacuzzis include 4 standard base jets, a 1 HP motor, on/off switch, speed control, waterfall, hand shower, stainless steel frame, and hot & cold mixer controls. Model-specific pillows are included where listed on the product page.",
-            "You can optionally add up to 2 additional jets (Rs. 6,000 each, maximum 6 total jets), a Jacuzzi light (Rs. 7,000), and an air-bubble system (Rs. 50,000), or request Glossy Black finish pricing on WhatsApp.",
+            "You can optionally add up to 2 additional jets (Rs. 6,000 each, maximum 6 total jets), a Jacuzzi light (Rs. 7,000), and an air-bubble system (Rs. 50,000), or choose Glossy Black finish — additional PKR 20,000+; final surcharge confirmed on WhatsApp.",
           ],
         },
         {

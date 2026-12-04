@@ -31,10 +31,10 @@ export const BUSINESS = {
   },
   advanceRate: 0.5,
   sheetThickness: "3 mm",
-  deliveryDays: "20 days",
+  deliveryDays: "20 working days",
   warranty: "2-year warranty, excluding the motor",
   deliveryPolicy:
-    "Nationwide delivery across Pakistan in 20 days. Delivery charges are separate and depend on your delivery address.",
+    "20 working days total delivery time across Pakistan. Delivery charges are separate and depend on your delivery address.",
   installationPolicy: "Royal Bath Tub does not provide installation services.",
   showroomPolicy: "Factory-direct manufacturer in Lahore. No showroom or display centre.",
 };

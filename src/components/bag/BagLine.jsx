@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Image } from "@/components/ui/image";
 import { pkr } from "@/lib/format";
-import { addonById } from "@/lib/pricing";
+import { addonById, GLOSSY_BLACK_NOTICE } from "@/lib/pricing";
 
 export default function BagLine({ line, onQty, onRemove }) {
   const { key, design, config, calc, qty, lineConfirmedTotal } = line;
@@ -39,8 +39,7 @@ export default function BagLine({ line, onQty, onRemove }) {
             </p>
             {design.isJacuzzi && calc.finish && (
               <p className="mt-1 text-[12px] text-muted-foreground">
-                Finish: {calc.finish.label}
-                {calc.hasUnconfirmedFinish ? " (price confirmed on WhatsApp)" : " (included)"}
+                Finish: {calc.hasUnconfirmedFinish ? GLOSSY_BLACK_NOTICE : `${calc.finish.label} (included)`}
               </p>
             )}
             {addonItems.length > 0 && (
@@ -50,10 +49,13 @@ export default function BagLine({ line, onQty, onRemove }) {
             )}
           </div>
           <div className="text-right">
-            <p className="text-[14px] font-medium">{pkr(lineConfirmedTotal)}</p>
+            <p className="text-[14px] font-medium">
+              {pkr(calc.hasUnconfirmedFinish ? calc.minEstimatedUnitTotal * qty : lineConfirmedTotal)}
+              {calc.hasUnconfirmedFinish ? "+" : ""}
+            </p>
             {calc.hasUnconfirmedFinish && (
               <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
-                + finish quote
+                Base: {pkr(lineConfirmedTotal)} · +PKR 20,000+ Black
               </p>
             )}
           </div>

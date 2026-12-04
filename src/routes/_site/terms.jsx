@@ -8,7 +8,7 @@ export const Route = createFileRoute("/_site/terms")({
     pageMeta({
       title: "Terms of service",
       description:
-        "Terms for ordering from Royal Bath Tub: WhatsApp confirmation, 20-day delivery, separate freight, no installation service, and 2-year warranty excluding motor.",
+        "Terms for ordering from Royal Bath Tub: WhatsApp confirmation, 20 working days total delivery time, separate freight, no installation service, and 2-year warranty excluding motor.",
       path: "/terms",
     }),
   component: TermsPage,
@@ -25,7 +25,7 @@ const SECTIONS = [
   },
   {
     h: "Pricing & payment",
-    p: "All listed model prices are in Pakistani rupees (PKR). Optional Glossy Black finish customization requires price confirmation on WhatsApp. Confirmed orders follow a 50% advance / 50% balance policy, with payment instructions provided directly by our team on WhatsApp.",
+    p: "All listed model prices are in Pakistani rupees (PKR). Optional Glossy Black finish — additional PKR 20,000+; final surcharge confirmed on WhatsApp. Confirmed orders follow a 50% advance / 50% balance policy, with payment instructions provided directly by our team on WhatsApp.",
   },
   {
     h: "Delivery",

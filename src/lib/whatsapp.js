@@ -1,6 +1,6 @@
-import { waLink } from "@/lib/business";
+import { BUSINESS, waLink } from "@/lib/business";
 import { pkr } from "@/lib/format";
-import { addonById, calculateConfigPrice } from "@/lib/pricing";
+import { addonById, calculateConfigPrice, GLOSSY_BLACK_NOTICE } from "@/lib/pricing";
 
 export function formatProductOrderText(design, config = {}, qty = 1) {
   const quantity = Math.max(1, Math.floor(Number(qty) || 1));
@@ -15,8 +15,8 @@ export function formatProductOrderText(design, config = {}, qty = 1) {
 
   if (design.isJacuzzi) {
     lines.push(
-      `• Finish: ${calc.finish.label}${
-        calc.hasUnconfirmedFinish ? " (surcharge to be confirmed on WhatsApp)" : " (included in base)"
+      `• Finish: ${
+        calc.hasUnconfirmedFinish ? GLOSSY_BLACK_NOTICE : `${calc.finish.label} (included in base)`
       }`
     );
     const totalJets = design.baseJets + calc.extraJetsCount;
@@ -42,13 +42,18 @@ export function formatProductOrderText(design, config = {}, qty = 1) {
 
   const confirmedTotal = calc.confirmedUnitTotal * quantity;
   if (calc.hasUnconfirmedFinish) {
-    lines.push(`• Confirmed subtotal (before Glossy Black finish quote): ${pkr(confirmedTotal)}`);
-    lines.push(`• Note: Please confirm the Glossy Black finish price.`);
+    const minEstimate = calc.minEstimatedUnitTotal * quantity;
+    lines.push(`• Base & accessories subtotal: ${pkr(confirmedTotal)}`);
+    lines.push(
+      `• Minimum starting estimate (incl. PKR 20,000+ Glossy Black): ${pkr(minEstimate)}+ (final quote confirmed on WhatsApp)`
+    );
   } else {
     lines.push(`• Confirmed total: ${pkr(confirmedTotal)}`);
   }
 
-  lines.push(`• Delivery: 20 days nationwide. Please share delivery charges for my city/address.`);
+  lines.push(
+    `• Delivery: ${BUSINESS.deliveryDays} total delivery time across Pakistan. Delivery charges are separate — please quote for my city/address.`
+  );
   return lines.join("\n");
 }
 
@@ -59,13 +64,16 @@ export function buildProductWhatsAppUrl(design, config = {}, qty = 1) {
 export function formatBagOrderText(resolvedLines = []) {
   if (!resolvedLines.length) return "";
   let confirmedSubtotal = 0;
+  let minEstimatedSubtotal = 0;
   let anyUnconfirmedFinish = false;
 
   const itemBlocks = resolvedLines.map((line, idx) => {
     const { design, config, qty } = line;
     const calc = calculateConfigPrice(design, config);
-    const lineTotal = calc.confirmedUnitTotal * qty;
-    confirmedSubtotal += lineTotal;
+    const lineConfirmed = calc.confirmedUnitTotal * qty;
+    const lineMinEstimate = calc.minEstimatedUnitTotal * qty;
+    confirmedSubtotal += lineConfirmed;
+    minEstimatedSubtotal += lineMinEstimate;
     if (calc.hasUnconfirmedFinish) anyUnconfirmedFinish = true;
 
     const parts = [
@@ -75,8 +83,8 @@ export function formatBagOrderText(resolvedLines = []) {
 
     if (design.isJacuzzi) {
       parts.push(
-        `   Finish: ${calc.finish.label}${
-          calc.hasUnconfirmedFinish ? " (price confirmation required)" : " (base)"
+        `   Finish: ${
+          calc.hasUnconfirmedFinish ? GLOSSY_BLACK_NOTICE : `${calc.finish.label} (base)`
         }`
       );
       const totalJets = design.baseJets + calc.extraJetsCount;
@@ -97,20 +105,26 @@ export function formatBagOrderText(resolvedLines = []) {
       parts.push(`   Type: Soaking-only bathtub`);
     }
 
-    parts.push(
-      `   Line confirmed total: ${pkr(lineTotal)}${
-        calc.hasUnconfirmedFinish ? " + finish quote" : ""
-      }`
-    );
+    if (calc.hasUnconfirmedFinish) {
+      parts.push(
+        `   Line base & accessories: ${pkr(lineConfirmed)} | Minimum starting estimate: ${pkr(lineMinEstimate)}+`
+      );
+    } else {
+      parts.push(`   Line confirmed total: ${pkr(lineConfirmed)}`);
+    }
     return parts.join("\n");
   });
 
-  const footer = [
-    anyUnconfirmedFinish
-      ? `Confirmed subtotal (excluding unconfirmed finish quote): ${pkr(confirmedSubtotal)}`
-      : `Confirmed subtotal: ${pkr(confirmedSubtotal)}`,
-    `Delivery: 20 days nationwide. Delivery charges are separate — please quote for my city/address.`,
-  ];
+  const footer = anyUnconfirmedFinish
+    ? [
+        `Base & accessories subtotal: ${pkr(confirmedSubtotal)}`,
+        `Minimum starting estimate (incl. PKR 20,000+ Glossy Black): ${pkr(minEstimatedSubtotal)}+ (final quote confirmed on WhatsApp)`,
+        `Delivery: ${BUSINESS.deliveryDays} total delivery time across Pakistan. Delivery charges are separate — please quote for my city/address.`,
+      ]
+    : [
+        `Confirmed subtotal: ${pkr(confirmedSubtotal)}`,
+        `Delivery: ${BUSINESS.deliveryDays} total delivery time across Pakistan. Delivery charges are separate — please quote for my city/address.`,
+      ];
 
   return [
     "Hello Royal Bath Tub, I would like to place an enquiry for the following models:",

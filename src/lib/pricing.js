@@ -6,6 +6,9 @@ export const BASE_JETS_JACUZZI = 4;
 export const MAX_EXTRA_JETS = 2;
 export const MAX_TOTAL_JETS = BASE_JETS_JACUZZI + MAX_EXTRA_JETS;
 export const EXTRA_JET_PRICE = 6000;
+export const GLOSSY_BLACK_MIN_SURCHARGE = 20000;
+export const GLOSSY_BLACK_NOTICE =
+  "Glossy Black finish — additional PKR 20,000+; final surcharge confirmed on WhatsApp.";
 
 export const ADDONS = [
   { id: "light", name: "Jacuzzi light", price: 7000, jacuzziOnly: true },
@@ -17,6 +20,7 @@ export const FINISHES = [
     id: "white",
     label: "Glossy White",
     requiresQuote: false,
+    minSurcharge: 0,
     note: "Included in base",
     dot: "bg-white",
   },
@@ -24,7 +28,8 @@ export const FINISHES = [
     id: "black",
     label: "Glossy Black",
     requiresQuote: true,
-    note: "Price confirmed on WhatsApp",
+    minSurcharge: GLOSSY_BLACK_MIN_SURCHARGE,
+    note: GLOSSY_BLACK_NOTICE,
     dot: "bg-foreground",
   },
 ];
@@ -96,13 +101,17 @@ export function calculateConfigPrice(design, config = {}) {
   const jetsValue = extraJetsTotal(design, clean.extraJets);
   const finishObj = clean.finish ? finishById(clean.finish) : null;
   const hasUnconfirmedFinish = Boolean(finishObj?.requiresQuote);
+  const finishMinSurcharge = finishObj?.minSurcharge || 0;
+  const confirmedUnitTotal = basePrice + addonsValue + jetsValue;
 
   return {
     basePrice,
     addonsTotal: addonsValue,
     extraJetsCount: clean.extraJets,
     extraJetsTotal: jetsValue,
-    confirmedUnitTotal: basePrice + addonsValue + jetsValue,
+    confirmedUnitTotal,
+    finishMinSurcharge,
+    minEstimatedUnitTotal: confirmedUnitTotal + finishMinSurcharge,
     hasUnconfirmedFinish,
     finish: finishObj,
     addons: clean.addons,

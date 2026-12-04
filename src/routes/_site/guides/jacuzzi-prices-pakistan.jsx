@@ -39,7 +39,7 @@ function PricesGuidePage() {
           h: "Optional accessories & finishes (Jacuzzi models)",
           p: [
             `Jacuzzi-capable models include 4 standard base jets, a 1 HP motor, on/off switch, speed control, waterfall, hand shower, and hot & cold mixer controls. Optional upgrades are: ${ADDONS.map((a) => `${a.name} (${pkr(a.price)})`).join(", ")}, and up to 2 additional jets at ${pkr(EXTRA_JET_PRICE)} each (maximum 6 total jets).`,
-            "Glossy White is included in the base variant for Jacuzzi models. Glossy Black finish customization is quoted on WhatsApp. The three soaking-only freestanding tubs (Victoria, Pearl, Swan) do not support Jacuzzi accessories or finish customization.",
+            "Glossy White is included in the base variant for Jacuzzi models. Glossy Black finish — additional PKR 20,000+; final surcharge confirmed on WhatsApp. The three soaking-only freestanding tubs (Victoria, Pearl, Swan) do not support Jacuzzi accessories or finish customization.",
           ],
         },
         {

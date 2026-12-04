@@ -150,7 +150,7 @@ export default function SiteHeader() {
               ))}
             </nav>
             <p className="mt-8 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              32 active moulds, factory-direct in Lahore. 20-day nationwide delivery.
+              32 active moulds, factory-direct in Lahore. 20 working days total delivery time.
             </p>
           </motion.div>
         )}
