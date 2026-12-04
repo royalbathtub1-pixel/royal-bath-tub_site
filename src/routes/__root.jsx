@@ -30,7 +30,7 @@ export const Route = createRootRoute({
         href: "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
       },
       { rel: "stylesheet", href: appCss },
-      { rel: "sitemap", type: "application/xml", title: "Royal Bath Tub sitemap", href: "/sitemap" },
+      { rel: "sitemap", type: "application/xml", title: "Royal Bath Tub sitemap", href: "/sitemap.xml" },
     ],
   }),
   errorComponent: DefaultCatchBoundary,

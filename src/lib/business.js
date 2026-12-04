@@ -49,4 +49,4 @@ export const waLink = (message) =>
   `${BUSINESS.whatsappUrl}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
 
 // Published origin for absolute URLs (sitemap, canonical).
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || "https://royalbathtub.com").replace(/\/+$/, "");
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || "https://www.royalbathtub.com").replace(/\/+$/, "");

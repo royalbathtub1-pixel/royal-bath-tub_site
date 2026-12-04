@@ -25,7 +25,7 @@ import {
 } from "@/lib/whatsapp";
 import { localBusinessLd, pageMeta, productLd } from "@/lib/seo";
 import { serializeJsonLd } from "@/components/site/JsonLd";
-import { buildSitemapXml } from "@/routes/sitemap";
+import { buildSitemapXml } from "@/routes/sitemap[.]xml";
 
 const EXPECTED_CATALOGUE = [
   // Freestanding (4)
@@ -205,8 +205,8 @@ describe("WhatsApp & enquiry bag", () => {
 });
 
 describe("SEO, structured data & content hygiene", () => {
-  it("uses royalbathtub.com canonical URLs and valid sitemap with 32 products", () => {
-    expect(SITE_URL).toBe("https://royalbathtub.com");
+  it("uses www.royalbathtub.com canonical URLs and valid sitemap with 32 products", () => {
+    expect(SITE_URL).toBe("https://www.royalbathtub.com");
     const xml = buildSitemapXml();
     expect(xml).not.toContain(".pk");
     expect(xml).not.toContain("/bag");
@@ -215,8 +215,11 @@ describe("SEO, structured data & content hygiene", () => {
     expect(xml).not.toContain("<lastmod>");
     expect(xml).not.toContain("<changefreq>");
     expect(xml).not.toContain("<priority>");
+    for (const c of COLLECTIONS) {
+      expect(xml).toContain(`https://www.royalbathtub.com/designs?collection=${c.slug}</loc>`);
+    }
     for (const d of DESIGNS) {
-      expect(xml).toContain(`https://royalbathtub.com/designs/${d.slug}</loc>`);
+      expect(xml).toContain(`https://www.royalbathtub.com/designs/${d.slug}</loc>`);
     }
   });
 

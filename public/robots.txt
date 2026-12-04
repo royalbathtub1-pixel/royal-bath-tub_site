@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://royalbathtub.com/sitemap
+Sitemap: https://www.royalbathtub.com/sitemap.xml
