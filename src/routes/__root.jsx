@@ -21,7 +21,8 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#F9F9F7" },
     ],
     links: [
-      { rel: "icon", type: "image/webp", href: "/logo/logo.webp" },
+      { rel: "icon", type: "image/png", href: "/logo/royal_bath_tub_favicon.png" },
+      { rel: "apple-touch-icon", href: "/logo/royal_bath_tub_favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
