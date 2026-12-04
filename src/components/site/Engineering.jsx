@@ -1,4 +1,5 @@
 import { Image } from "@/components/ui/image";
+import Parallax from "@/components/site/Parallax";
 import Reveal from "@/components/site/Reveal";
 import { JET_IMAGE, PILLARS } from "@/lib/designs";
 
@@ -27,15 +28,17 @@ export default function Engineering() {
         <div className="mt-16 grid gap-10 lg:grid-cols-12 lg:gap-8">
           <Reveal className="lg:col-span-5">
             <div className="overflow-hidden">
-              <Image
-                src={JET_IMAGE}
-                alt="Close-up detail of a Jacuzzi water jet nozzle"
-                className="aspect-[3/2] w-full object-cover"
-              />
+              <Parallax offset={36}>
+                <Image
+                  src={JET_IMAGE}
+                  alt="Close-up detail of a Jacuzzi water jet nozzle"
+                  className="aspect-[3/2] w-full scale-[1.14] object-cover"
+                />
+              </Parallax>
             </div>
           </Reveal>
 
-          <div className="lg:col-span-7">
+          <Parallax offset={-18} className="lg:col-span-7">
             <div className="border-t border-background/15">
               {PILLARS.map((pillar, i) => (
                 <Reveal
@@ -57,7 +60,7 @@ export default function Engineering() {
                 </Reveal>
               ))}
             </div>
-          </div>
+          </Parallax>
         </div>
       </div>
     </section>
