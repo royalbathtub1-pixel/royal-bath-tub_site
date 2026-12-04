@@ -21,7 +21,7 @@ export const Route = createFileRoute("/_site/about")({
 const STATS = [
   { k: BUSINESS.foundedYear, v: "Established in Lahore" },
   { k: "32", v: "Active moulds (4 / 16 / 12)" },
-  { k: BUSINESS.deliveryDays, v: "Total delivery nationwide" },
+  { k: "20", v: "Working days total delivery time" },
   { k: "2 yr", v: "Warranty, excluding motor" },
 ];
 
@@ -87,11 +87,11 @@ function AboutPage() {
 
         <div className="mt-20 grid grid-cols-2 gap-px border-y border-border bg-border lg:grid-cols-4">
           {STATS.map((s) => (
-            <div key={s.k} className="bg-background py-8">
+            <div key={s.k} className="bg-background px-5 py-8 sm:px-6">
               <p className="font-display text-[clamp(2rem,3vw,3rem)] leading-none tracking-[-0.04em]">
                 {s.k}
               </p>
-              <p className="mt-3 max-w-[18ch] text-[12px] leading-relaxed text-muted-foreground">
+              <p className="mt-3 max-w-[20ch] text-[12px] leading-relaxed text-muted-foreground">
                 {s.v}
               </p>
             </div>
