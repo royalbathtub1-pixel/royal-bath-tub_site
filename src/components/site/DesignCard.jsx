@@ -1,0 +1,40 @@
+import { Link } from "@tanstack/react-router";
+import { Image } from "@/components/ui/image";
+import { pkr } from "@/lib/format";
+import { useProductImages } from "@/lib/product-images-context";
+import { resolveProductImage } from "@/lib/product-images";
+
+export default function DesignCard({ design, index }) {
+  const { src, alt, verified } = resolveProductImage(useProductImages(), design.slug);
+  return (
+    <Link to="/designs/$slug" params={{ slug: design.slug }} className="group block">
+      <div className="relative overflow-hidden bg-secondary">
+        <Image
+          src={src}
+          alt={alt || design.name}
+          className="aspect-[4/5] w-full object-cover transition-transform group-hover:scale-[1.045]"
+          style={{ transitionDuration: "1100ms", transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)" }}
+        />
+        <span className="absolute left-4 top-4 font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/50">
+          {String(index + 1).padStart(2, "0")} · {design.collectionName}
+        </span>
+        <span className="absolute bottom-4 right-4 translate-y-2 rounded-full bg-background/92 px-3.5 py-2 font-mono text-[9px] uppercase tracking-[0.18em] opacity-0 backdrop-blur-md transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+          View specs
+        </span>
+      </div>
+
+      <div className="mt-4 flex items-start justify-between gap-4 border-t border-border pt-4">
+        <div>
+          <h3 className="text-[17px] font-medium tracking-[-0.02em]">{design.name}</h3>
+          <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+            {design.dims}
+            {design.jets > 0 ? ` · ${design.jets} jets` : " · Soaking"}
+          </p>
+        </div>
+        <div className="text-right">
+          <p className="text-[14px]">{pkr(design.price)}</p>
+        </div>
+      </div>
+    </Link>
+  );
+}
