@@ -5,7 +5,7 @@ import { JET_IMAGE, PILLARS } from "@/lib/designs";
 
 export default function Engineering() {
   return (
-    <section className="relative overflow-hidden bg-foreground text-background">
+    <section className="relative overflow-x-clip bg-foreground text-background">
       <div className="grain-overlay" />
       <div className="shell relative py-24 lg:py-32">
         <Reveal className="grid gap-10 lg:grid-cols-12 lg:gap-8">
@@ -25,20 +25,22 @@ export default function Engineering() {
           </div>
         </Reveal>
 
-        <div className="mt-16 grid gap-10 lg:grid-cols-12 lg:gap-8">
-          <Reveal className="lg:col-span-5">
-            <div className="overflow-hidden">
-              <Parallax offset={36}>
-                <Image
-                  src={JET_IMAGE}
-                  alt="Close-up detail of a Jacuzzi water jet nozzle"
-                  className="aspect-[3/2] w-full scale-[1.14] object-cover"
-                />
-              </Parallax>
-            </div>
-          </Reveal>
+        <div className="mt-16 grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-8">
+          <div className="lg:sticky lg:top-28 lg:col-span-5">
+            <Reveal>
+              <div className="overflow-hidden">
+                <Parallax offset={24}>
+                  <Image
+                    src={JET_IMAGE}
+                    alt="Close-up detail of a Jacuzzi water jet nozzle"
+                    className="aspect-[3/2] w-full scale-[1.12] object-cover"
+                  />
+                </Parallax>
+              </div>
+            </Reveal>
+          </div>
 
-          <Parallax offset={-18} className="lg:col-span-7">
+          <div className="lg:col-span-7">
             <div className="border-t border-background/15">
               {PILLARS.map((pillar, i) => (
                 <Reveal
@@ -60,7 +62,7 @@ export default function Engineering() {
                 </Reveal>
               ))}
             </div>
-          </Parallax>
+          </div>
         </div>
       </div>
     </section>
