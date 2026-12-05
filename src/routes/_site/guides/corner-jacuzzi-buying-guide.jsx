@@ -47,7 +47,7 @@ export const Route = createFileRoute("/_site/guides/corner-jacuzzi-buying-guide"
       ]}
       related={[
         { label: "Dimensions & doorway", to: "/guides/jacuzzi-dimensions-doorway" },
-        { label: "Corner designs", to: "/designs", search: { collection: "corner" } },
+        { label: "Corner designs", to: "/collections/corner-jacuzzi" },
         { label: "Prices guide", to: "/guides/jacuzzi-prices-pakistan" },
       ]}
     />

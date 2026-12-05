@@ -25,8 +25,7 @@ export default function Collections() {
         {COLLECTIONS.map((collection, i) => (
           <Reveal key={collection.slug} delay={i * 0.08}>
             <Link
-              to="/designs"
-              search={{ collection: collection.slug }}
+              to={collection.path}
               className="group block"
             >
               <div className="relative overflow-hidden bg-secondary">

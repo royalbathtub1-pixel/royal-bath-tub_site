@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import PageIntro from "@/components/site/PageIntro";
 import DesignCard from "@/components/site/DesignCard";
 import Reveal from "@/components/site/Reveal";
-import { COLLECTIONS, DESIGNS } from "@/lib/designs";
+import { COLLECTIONS, DESIGNS, getCollection } from "@/lib/designs";
 import { BUSINESS } from "@/lib/business";
 import { cn } from "@/lib/utils";
 import { pageMeta, itemListLd } from "@/lib/seo";
@@ -13,6 +13,17 @@ export const Route = createFileRoute("/_site/designs/")({
   validateSearch: (search) => ({
     collection: typeof search.collection === "string" ? search.collection : undefined,
   }),
+  beforeLoad: ({ search }) => {
+    if (search.collection) {
+      const target = getCollection(search.collection);
+      if (target) {
+        throw redirect({
+          to: target.path,
+          statusCode: 308,
+        });
+      }
+    }
+  },
   head: () =>
     pageMeta({
       title: "Jacuzzi & Bathtub Designs | Factory-Direct Catalogue",

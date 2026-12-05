@@ -46,7 +46,7 @@ export const Route = createFileRoute("/_site/guides/freestanding-bathtub-buying-
         },
       ]}
       related={[
-        { label: "Freestanding designs", to: "/designs", search: { collection: "freestanding" } },
+        { label: "Freestanding designs", to: "/collections/freestanding-bathtubs" },
         { label: "Straight Jacuzzi guide", to: "/guides/straight-jacuzzi-buying-guide" },
         { label: "Dimensions & doorway", to: "/guides/jacuzzi-dimensions-doorway" },
         { label: "Contact on WhatsApp", to: "/contact" },

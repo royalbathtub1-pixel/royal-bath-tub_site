@@ -46,7 +46,7 @@ export const Route = createFileRoute("/_site/guides/straight-jacuzzi-buying-guid
         },
       ]}
       related={[
-        { label: "Rectangular designs", to: "/designs", search: { collection: "rectangular" } },
+        { label: "Rectangular designs", to: "/collections/rectangular-jacuzzi" },
         { label: "Accessories & add-ons", to: "/guides/jacuzzi-accessories-add-ons-guide" },
         { label: "Freestanding guide", to: "/guides/freestanding-bathtub-buying-guide" },
         { label: "Contact on WhatsApp", to: "/contact" },

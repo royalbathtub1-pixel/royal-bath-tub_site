@@ -28,7 +28,7 @@ export const SITEMAP_CORE_PAGES = [
 export function buildSitemapPaths() {
   return [
     ...SITEMAP_CORE_PAGES,
-    ...COLLECTIONS.map((c) => `/designs?collection=${c.slug}`),
+    ...COLLECTIONS.map((c) => c.path),
     ...SITEMAP_GUIDES,
     ...DESIGNS.map((d) => `/designs/${d.slug}`),
   ];

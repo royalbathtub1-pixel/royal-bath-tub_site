@@ -215,8 +215,9 @@ describe("SEO, structured data & content hygiene", () => {
     expect(xml).not.toContain("<lastmod>");
     expect(xml).not.toContain("<changefreq>");
     expect(xml).not.toContain("<priority>");
+    expect(xml).not.toContain("?collection=");
     for (const c of COLLECTIONS) {
-      expect(xml).toContain(`https://www.royalbathtub.com/designs?collection=${c.slug}</loc>`);
+      expect(xml).toContain(`https://www.royalbathtub.com${c.path}</loc>`);
     }
     for (const d of DESIGNS) {
       expect(xml).toContain(`https://www.royalbathtub.com/designs/${d.slug}</loc>`);
@@ -266,6 +267,7 @@ describe("SEO, structured data & content hygiene", () => {
       /bank\s+alfalah/i,
       /\b20\s+days\b/i,
       /\b20-day\b/i,
+      /\?collection=/i,
     ];
 
     for (const file of files) {
@@ -275,6 +277,12 @@ describe("SEO, structured data & content hygiene", () => {
         expect(content, `${pattern} found in ${file}`).not.toMatch(pattern);
       }
     }
+
+    expect(COLLECTIONS.map((c) => c.path)).toEqual([
+      "/collections/freestanding-bathtubs",
+      "/collections/corner-jacuzzi",
+      "/collections/rectangular-jacuzzi",
+    ]);
 
     expect(BUSINESS.deliveryDays).toBe("20 working days");
     const indexCss = fs.readFileSync(path.join(root, "src", "index.css"), "utf8");

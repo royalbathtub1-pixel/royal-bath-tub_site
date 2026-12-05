@@ -54,6 +54,7 @@ const MODELS = [
 const COLLECTION_DEFS = [
   {
     slug: "freestanding",
+    path: "/collections/freestanding-bathtubs",
     index: "01",
     name: "Freestanding Bathtubs",
     image: "/images/editorial/collection-freestanding.webp",
@@ -63,6 +64,7 @@ const COLLECTION_DEFS = [
   },
   {
     slug: "corner",
+    path: "/collections/corner-jacuzzi",
     index: "02",
     name: "Corner Jacuzzi",
     image: "/images/editorial/collection-corner.webp",
@@ -72,6 +74,7 @@ const COLLECTION_DEFS = [
   },
   {
     slug: "rectangular",
+    path: "/collections/rectangular-jacuzzi",
     index: "03",
     name: "Rectangular Jacuzzi",
     image: "/images/editorial/collection-rectangular.webp",
@@ -86,6 +89,14 @@ export const COLLECTIONS = COLLECTION_DEFS.map((c) => {
   const from = Math.min(...inCollection.map((m) => m.price));
   return { ...c, from, moulds: inCollection.length };
 });
+
+export function getCollection(slug) {
+  return COLLECTIONS.find((c) => c.slug === slug);
+}
+
+export function collectionPath(slug) {
+  return getCollection(slug)?.path || "/designs";
+}
 
 const JACUZZI_BASE = [
   "4 standard base jets",

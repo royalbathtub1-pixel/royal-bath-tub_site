@@ -121,8 +121,7 @@ export default function SiteFooter() {
               {COLLECTIONS.map((collection) => (
                 <li key={collection.slug}>
                   <Link
-                    to="/designs"
-                    search={{ collection: collection.slug }}
+                    to={collection.path}
                     className="text-[13.5px] text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {collection.name}

@@ -6,7 +6,7 @@ import { Image } from "@/components/ui/image";
 import DesignCard from "@/components/site/DesignCard";
 import Reveal from "@/components/site/Reveal";
 import Parallax from "@/components/site/Parallax";
-import { DESIGNS, getDesign } from "@/lib/designs";
+import { DESIGNS, collectionPath, getDesign } from "@/lib/designs";
 import {
   addonsFor,
   finishesFor,
@@ -146,8 +146,7 @@ function DesignPage() {
           </Link>
           <span aria-hidden="true">/</span>
           <Link
-            to="/designs"
-            search={{ collection: design.collection }}
+            to={collectionPath(design.collection)}
             className="transition-colors hover:text-foreground"
           >
             {design.collectionName}
@@ -501,8 +500,7 @@ function DesignPage() {
               More in {design.collectionName}.
             </h2>
             <Link
-              to="/designs"
-              search={{ collection: design.collection }}
+              to={collectionPath(design.collection)}
               className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
             >
               View all
