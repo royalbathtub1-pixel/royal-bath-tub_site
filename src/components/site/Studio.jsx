@@ -19,6 +19,11 @@ import { cn } from "@/lib/utils";
 import { useProductImages } from "@/lib/product-images-context";
 import { resolveProductImage } from "@/lib/product-images";
 import { buildProductWhatsAppUrl } from "@/lib/whatsapp";
+import {
+  trackAddToEnquiryBag,
+  trackProductConfigurationChange,
+  trackWhatsAppClick,
+} from "@/lib/analytics";
 
 const SHORTLIST_SLUGS = ["milano-corner", "aurora", "elite", "victoria", "luna"];
 const SHORTLIST = SHORTLIST_SLUGS.map((s) => DESIGNS.find((d) => d.slug === s)).filter(Boolean);
@@ -45,7 +50,20 @@ export default function Studio() {
   }
 
   function toggleAddon(id) {
-    setAddons((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+    const addon = availableAddons.find((a) => a.id === id);
+    setAddons((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
+      if (addon) {
+        const added = next.includes(id);
+        trackProductConfigurationChange({
+          design,
+          optionName: addon.id,
+          optionValue: added ? "selected" : "removed",
+          priceDelta: added ? addon.price : -addon.price,
+        });
+      }
+      return next;
+    });
   }
 
   function handleAdd() {
@@ -56,6 +74,7 @@ export default function Studio() {
       extraJets: design.isJacuzzi ? extraJets : 0,
       qty: 1,
     });
+    trackAddToEnquiryBag({ design, calc, qty: 1 });
     toast.success(`${design.name} added to your enquiry bag`, {
       action: {
         label: "Open Bag",
@@ -143,7 +162,15 @@ export default function Studio() {
                     key={option.id}
                     type="button"
                     aria-pressed={finish === option.id}
-                    onClick={() => setFinish(option.id)}
+                    onClick={() => {
+                      setFinish(option.id);
+                      trackProductConfigurationChange({
+                        design,
+                        optionName: "finish",
+                        optionValue: option.label,
+                        priceDelta: option.minSurcharge || 0,
+                      });
+                    }}
                     className={cn(
                       "min-h-[44px] rounded-full border px-4 text-[11px] uppercase tracking-[0.14em] transition-colors",
                       finish === option.id
@@ -177,7 +204,15 @@ export default function Studio() {
                     key={count}
                     type="button"
                     aria-pressed={extraJets === count}
-                    onClick={() => setExtraJets(count)}
+                    onClick={() => {
+                      setExtraJets(count);
+                      trackProductConfigurationChange({
+                        design,
+                        optionName: "extra_jets",
+                        optionValue: count,
+                        priceDelta: count * EXTRA_JET_PRICE,
+                      });
+                    }}
                     className={cn(
                       "min-h-[40px] rounded-full border px-3.5 text-[11px] transition-colors",
                       extraJets === count
@@ -251,6 +286,14 @@ export default function Studio() {
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackWhatsAppClick({
+                    buttonLocation: "homepage_studio",
+                    pageType: "home",
+                    itemCount: 1,
+                    enquiryContext: design.slug,
+                  })
+                }
                 className="btn flex-1 bg-[#25D366] text-center text-white hover:bg-[#1ebe5d]"
               >
                 Order on WhatsApp

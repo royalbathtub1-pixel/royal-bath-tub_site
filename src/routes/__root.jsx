@@ -6,6 +6,7 @@ import { CartProvider } from "@/lib/cart";
 import ScrollProgress from "@/components/site/ScrollProgress";
 import NavProgress from "@/components/site/NavProgress";
 import appCss from "@/index.css?url";
+import { GA_MEASUREMENT_ID } from "@/lib/analytics";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -31,6 +32,18 @@ export const Route = createRootRoute({
       },
       { rel: "stylesheet", href: appCss },
       { rel: "sitemap", type: "application/xml", title: "Royal Bath Tub sitemap", href: "/sitemap.xml" },
+    ],
+    scripts: [
+      {
+        src: `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`,
+        async: true,
+      },
+      {
+        children: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}');`,
+      },
     ],
   }),
   errorComponent: DefaultCatchBoundary,

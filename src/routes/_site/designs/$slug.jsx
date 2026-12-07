@@ -23,6 +23,12 @@ import { resolveProductImage } from "@/lib/product-images";
 import { pageMeta, productLd } from "@/lib/seo";
 import { BUSINESS } from "@/lib/business";
 import { buildProductWhatsAppUrl, formatProductOrderText } from "@/lib/whatsapp";
+import {
+  trackAddToEnquiryBag,
+  trackProductConfigurationChange,
+  trackViewItem,
+  trackWhatsAppClick,
+} from "@/lib/analytics";
 import JsonLd from "@/components/site/JsonLd";
 
 const TRUST = [
@@ -70,14 +76,15 @@ function DesignPage() {
   const navigate = useNavigate();
   const img = resolveProductImage(useProductImages(), design.slug);
 
-  // Reset configuration when navigating between models.
+  // Reset configuration when navigating between models & track view_item.
   useEffect(() => {
     setFinish("white");
     setQty(1);
     setAddons([]);
     setExtraJets(0);
     setCopied(false);
-  }, [design.slug]);
+    trackViewItem(design);
+  }, [design]);
 
   const availableAddons = addonsFor(design);
   const availableFinishes = finishesFor(design);
@@ -90,7 +97,20 @@ function DesignPage() {
   ).slice(0, 3);
 
   function toggleAddon(id) {
-    setAddons((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+    const addon = availableAddons.find((a) => a.id === id);
+    setAddons((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
+      if (addon) {
+        const added = next.includes(id);
+        trackProductConfigurationChange({
+          design,
+          optionName: addon.id,
+          optionValue: added ? "selected" : "removed",
+          priceDelta: added ? addon.price : -addon.price,
+        });
+      }
+      return next;
+    });
   }
 
   function handleAddToBag() {
@@ -101,6 +121,7 @@ function DesignPage() {
       extraJets: design.isJacuzzi ? extraJets : 0,
       qty,
     });
+    trackAddToEnquiryBag({ design, calc, qty });
     toast.success(`${design.name} added to your enquiry bag`, {
       action: {
         label: "Open Bag",
@@ -246,7 +267,15 @@ function DesignPage() {
                         key={option.id}
                         type="button"
                         aria-pressed={finish === option.id}
-                        onClick={() => setFinish(option.id)}
+                        onClick={() => {
+                          setFinish(option.id);
+                          trackProductConfigurationChange({
+                            design,
+                            optionName: "finish",
+                            optionValue: option.label,
+                            priceDelta: option.minSurcharge || 0,
+                          });
+                        }}
                         className={cn(
                           "flex min-h-[44px] items-center gap-2.5 rounded-full border px-4 py-2 text-[12px] transition-colors",
                           finish === option.id
@@ -287,7 +316,15 @@ function DesignPage() {
                         key={count}
                         type="button"
                         aria-pressed={extraJets === count}
-                        onClick={() => setExtraJets(count)}
+                        onClick={() => {
+                          setExtraJets(count);
+                          trackProductConfigurationChange({
+                            design,
+                            optionName: "extra_jets",
+                            optionValue: count,
+                            priceDelta: count * EXTRA_JET_PRICE,
+                          });
+                        }}
                         className={cn(
                           "min-h-[44px] rounded-full border px-3 py-2 text-[11px] transition-colors",
                           extraJets === count
@@ -414,6 +451,14 @@ function DesignPage() {
                     href={waHref}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackWhatsAppClick({
+                        buttonLocation: "product_detail_primary",
+                        pageType: "product_detail",
+                        itemCount: qty,
+                        enquiryContext: design.slug,
+                      })
+                    }
                     className="btn flex-1 bg-[#25D366] text-center text-white hover:bg-[#1ebe5d]"
                   >
                     Order on WhatsApp · {pkr(calc.hasUnconfirmedFinish ? minEstimatedTotal : confirmedTotal)}

@@ -3,6 +3,7 @@ import Reveal from "@/components/site/Reveal";
 import Magnetic from "@/components/site/Magnetic";
 import { SPEC_SHEET } from "@/lib/designs";
 import { waLink } from "@/lib/business";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 export default function Consult() {
   return (
@@ -27,6 +28,13 @@ export default function Consult() {
                 href={waLink("Hello Royal Bath Tub, I would like help choosing a bathtub or Jacuzzi.")}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackWhatsAppClick({
+                    buttonLocation: "homepage_consult",
+                    pageType: "home",
+                    enquiryContext: "consult_cta",
+                  })
+                }
                 className="btn btn-signal"
               >
                 Message on WhatsApp

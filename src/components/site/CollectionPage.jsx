@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import PageIntro from "@/components/site/PageIntro";
 import DesignCard from "@/components/site/DesignCard";
@@ -8,6 +8,7 @@ import { COLLECTIONS, DESIGNS, getCollection } from "@/lib/designs";
 import { BUSINESS } from "@/lib/business";
 import { pkr } from "@/lib/format";
 import { breadcrumbLd, itemListLd } from "@/lib/seo";
+import { trackViewItemList } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 const TYPE_FILTERS = [
@@ -79,6 +80,14 @@ export default function CollectionPage({ collectionSlug, editorialIntro, highlig
     () => DESIGNS.filter((d) => d.collection === collectionSlug),
     [collectionSlug]
   );
+
+  useEffect(() => {
+    trackViewItemList({
+      listId: collection.slug,
+      listName: collection.name,
+      designs: collectionDesigns,
+    });
+  }, [collection.slug, collection.name, collectionDesigns]);
 
   const hasBothTypes = useMemo(
     () => new Set(collectionDesigns.map((d) => d.functionalType)).size > 1,
@@ -237,7 +246,12 @@ export default function CollectionPage({ collectionSlug, editorialIntro, highlig
           <div className="grid gap-x-6 gap-y-14 pb-20 sm:grid-cols-2 lg:grid-cols-3 lg:pb-28">
             {results.map((design, i) => (
               <Reveal key={design.slug} delay={(i % 3) * 0.05} className={cn(i % 2 === 1 && "sm:mt-10")}>
-                <DesignCard design={design} index={i} />
+                <DesignCard
+                  design={design}
+                  index={i}
+                  listId={collection.slug}
+                  listName={collection.name}
+                />
               </Reveal>
             ))}
           </div>

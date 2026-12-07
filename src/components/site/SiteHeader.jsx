@@ -5,6 +5,7 @@ import { Menu, ShoppingBag, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { waLink } from "@/lib/business";
 import { useCart } from "@/lib/cart";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 const NAV = [
   { label: "Discover", to: "/" },
@@ -95,6 +96,13 @@ export default function SiteHeader() {
               href={waLink("Hello Royal Bath Tub, I would like to inquire about your bathtubs.")}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackWhatsAppClick({
+                  buttonLocation: "site_header",
+                  pageType: pathname === "/" ? "home" : "site",
+                  enquiryContext: "header_cta",
+                })
+              }
               className="hidden items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[12px] uppercase tracking-[0.12em] transition-colors hover:border-foreground sm:flex"
             >
               WhatsApp

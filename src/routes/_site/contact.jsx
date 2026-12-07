@@ -4,6 +4,7 @@ import PageIntro from "@/components/site/PageIntro";
 import JsonLd from "@/components/site/JsonLd";
 import { pageMeta, localBusinessLd } from "@/lib/seo";
 import { BUSINESS, TELEPHONE_HREF, TELEPHONE_NUMBER, WHATSAPP_NUMBER, waLink } from "@/lib/business";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 export const Route = createFileRoute("/_site/contact")({
   head: () =>
@@ -43,6 +44,11 @@ function ContactPage() {
         <form
           onSubmit={(e) => {
             e.preventDefault();
+            trackWhatsAppClick({
+              buttonLocation: "contact_form",
+              pageType: "contact",
+              enquiryContext: "contact_inquiry",
+            });
             window.open(waHref, "_blank", "noopener,noreferrer");
           }}
           className="lg:col-span-7"

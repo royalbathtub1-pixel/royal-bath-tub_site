@@ -314,3 +314,86 @@ describe("SEO, structured data & content hygiene", () => {
     expect(robots).not.toMatch(/Disallow:\s*\/bag/i);
   });
 });
+
+import {
+  GA_CURRENCY,
+  GA_MEASUREMENT_ID,
+  toGaItem,
+  trackAddToEnquiryBag,
+  trackProductConfigurationChange,
+  trackRemoveFromEnquiryBag,
+  trackSelectItem,
+  trackViewEnquiryBag,
+  trackViewItem,
+  trackViewItemList,
+  trackWhatsAppClick,
+} from "@/lib/analytics";
+
+describe("Google Analytics 4 (GA4)", () => {
+  it("uses G-S8ZGD8HDHR and PKR currency and emits structured non-PII events", () => {
+    expect(GA_MEASUREMENT_ID).toBe("G-S8ZGD8HDHR");
+    expect(GA_CURRENCY).toBe("PKR");
+
+    const calls = [];
+    globalThis.window = { gtag: (...args) => calls.push(args) };
+
+    try {
+      const sabrin = getDesign("sabrin");
+      expect(toGaItem(sabrin)).toEqual({
+        item_id: "sabrin",
+        item_name: "Sabrin",
+        item_category: "Rectangular Jacuzzi",
+        price: 253000,
+        quantity: 1,
+      });
+
+      trackViewItem(sabrin);
+      trackViewItemList({ listId: "rectangular", listName: "Rectangular Jacuzzi", designs: [sabrin] });
+      trackSelectItem(sabrin, { listId: "rectangular", listName: "Rectangular Jacuzzi", index: 0 });
+      trackProductConfigurationChange({
+        design: sabrin,
+        optionName: "finish",
+        optionValue: "Glossy Black",
+        priceDelta: 20000,
+      });
+      trackAddToEnquiryBag({
+        design: sabrin,
+        calc: { confirmedUnitTotal: 259000, finish: { label: "Glossy Black" } },
+        qty: 1,
+      });
+      trackViewEnquiryBag({
+        items: [{ design: sabrin, calc: { confirmedUnitTotal: 259000, finish: { label: "Glossy Black" } }, qty: 1 }],
+        confirmedSubtotal: 259000,
+      });
+      trackRemoveFromEnquiryBag({
+        design: sabrin,
+        calc: { confirmedUnitTotal: 259000, finish: { label: "Glossy Black" } },
+        qty: 1,
+      });
+      trackWhatsAppClick({
+        buttonLocation: "product_detail_primary",
+        pageType: "product_detail",
+        itemCount: 1,
+        enquiryContext: "sabrin",
+      });
+
+      const eventNames = calls.map((c) => c[1]);
+      expect(eventNames).toEqual([
+        "view_item",
+        "view_item_list",
+        "select_item",
+        "product_configuration_change",
+        "add_to_enquiry_bag",
+        "view_enquiry_bag",
+        "remove_from_enquiry_bag",
+        "whatsapp_click",
+      ]);
+
+      const serialized = JSON.stringify(calls);
+      expect(serialized).not.toContain("wa.me");
+      expect(serialized).not.toContain("923394777477");
+    } finally {
+      delete globalThis.window;
+    }
+  });
+});

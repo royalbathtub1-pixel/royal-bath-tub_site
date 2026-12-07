@@ -1,5 +1,6 @@
 import { useLocation } from "@tanstack/react-router";
 import { waLink } from "@/lib/business";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 /**
  * Single floating WhatsApp CTA pill in the bottom-right corner across public pages.
@@ -15,6 +16,13 @@ export default function FloatingCta() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Royal Bath Tub on WhatsApp"
+      onClick={() =>
+        trackWhatsAppClick({
+          buttonLocation: "floating_cta",
+          pageType: pathname === "/" ? "home" : "site",
+          enquiryContext: "floating_whatsapp",
+        })
+      }
       className="group fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-white shadow-lg shadow-[#25D366]/25 transition-all duration-300 hover:scale-105 hover:bg-[#1ebe5d] sm:bottom-6 sm:right-6 sm:px-5"
     >
       <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4 shrink-0" aria-hidden="true">

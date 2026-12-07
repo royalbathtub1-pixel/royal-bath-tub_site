@@ -3,11 +3,17 @@ import { Image } from "@/components/ui/image";
 import { pkr } from "@/lib/format";
 import { useProductImages } from "@/lib/product-images-context";
 import { resolveProductImage } from "@/lib/product-images";
+import { trackSelectItem } from "@/lib/analytics";
 
-export default function DesignCard({ design, index }) {
-  const { src, alt, verified } = resolveProductImage(useProductImages(), design.slug);
+export default function DesignCard({ design, index, listId, listName }) {
+  const { src, alt } = resolveProductImage(useProductImages(), design.slug);
   return (
-    <Link to="/designs/$slug" params={{ slug: design.slug }} className="group block">
+    <Link
+      to="/designs/$slug"
+      params={{ slug: design.slug }}
+      onClick={() => trackSelectItem(design, { listId, listName, index })}
+      className="group block"
+    >
       <div className="relative overflow-hidden bg-secondary">
         <Image
           src={src}

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import PageIntro from "@/components/site/PageIntro";
 import DesignCard from "@/components/site/DesignCard";
@@ -7,6 +7,7 @@ import { COLLECTIONS, DESIGNS, getCollection } from "@/lib/designs";
 import { BUSINESS } from "@/lib/business";
 import { cn } from "@/lib/utils";
 import { pageMeta, itemListLd } from "@/lib/seo";
+import { trackViewItemList } from "@/lib/analytics";
 import JsonLd from "@/components/site/JsonLd";
 
 export const Route = createFileRoute("/_site/designs/")({
@@ -103,6 +104,14 @@ function DesignsPage() {
   const [price, setPrice] = useState(undefined);
   const [sort, setSort] = useState("featured");
   const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    trackViewItemList({
+      listId: "all_designs",
+      listName: "All Designs",
+      designs: DESIGNS,
+    });
+  }, []);
 
   const results = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -228,7 +237,7 @@ function DesignsPage() {
           <div className="grid gap-x-6 gap-y-14 pb-24 sm:grid-cols-2 lg:grid-cols-3 lg:pb-32">
             {results.map((design, i) => (
               <Reveal key={design.slug} delay={(i % 3) * 0.05} className={cn(i % 2 === 1 && "sm:mt-10")}>
-                <DesignCard design={design} index={i} />
+                <DesignCard design={design} index={i} listId="all_designs" listName="All Designs" />
               </Reveal>
             ))}
           </div>

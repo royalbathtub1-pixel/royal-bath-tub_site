@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { Copy, Check } from "lucide-react";
@@ -9,6 +9,11 @@ import { pkr } from "@/lib/format";
 import { pageMeta } from "@/lib/seo";
 import { BUSINESS, WHATSAPP_NUMBER } from "@/lib/business";
 import { buildBagWhatsAppUrl, formatBagOrderText } from "@/lib/whatsapp";
+import {
+  trackRemoveFromEnquiryBag,
+  trackViewEnquiryBag,
+  trackWhatsAppClick,
+} from "@/lib/analytics";
 
 export const Route = createFileRoute("/_site/bag")({
   head: () =>
@@ -33,6 +38,12 @@ function BagPage() {
     clear,
   } = useCart();
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (items.length > 0) {
+      trackViewEnquiryBag({ items, confirmedSubtotal });
+    }
+  }, [items, confirmedSubtotal]);
 
   if (items.length === 0) {
     return (
@@ -81,7 +92,14 @@ function BagPage() {
                 key={line.key}
                 line={line}
                 onQty={setQty}
-                onRemove={remove}
+                onRemove={(lineKey) => {
+                  trackRemoveFromEnquiryBag({
+                    design: line.design,
+                    calc: line.calc,
+                    qty: line.qty,
+                  });
+                  remove(lineKey);
+                }}
               />
             ))}
           </div>
@@ -145,6 +163,14 @@ function BagPage() {
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackWhatsAppClick({
+                    buttonLocation: "enquiry_bag_primary",
+                    pageType: "enquiry_bag",
+                    itemCount: items.reduce((n, i) => n + i.qty, 0),
+                    enquiryContext: "consolidated_bag",
+                  })
+                }
                 className="btn w-full bg-[#25D366] text-center text-white hover:bg-[#1ebe5d]"
               >
                 Send Order on WhatsApp
