@@ -155,6 +155,12 @@ export default function SiteFooter() {
           </p>
           <div className="flex items-center gap-5">
             <Link
+              to="/cancellation-and-returns"
+              className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Cancellation &amp; Delivery
+            </Link>
+            <Link
               to="/privacy"
               className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground"
             >

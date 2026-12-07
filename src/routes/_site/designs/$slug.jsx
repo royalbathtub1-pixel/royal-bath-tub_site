@@ -455,7 +455,8 @@ function DesignPage() {
 
               <p className="mt-3 text-[12px] leading-relaxed text-muted-foreground">
                 {BUSINESS.deliveryDays} total delivery time across Pakistan. Delivery charges are
-                separate and depend on your address. Installation is not provided.
+                separate and depend on your address. Shipments outside Lahore require wooden-crate
+                packaging (additional PKR 6,000 packaging charge). Installation is not provided.
               </p>
 
               <div className="mt-9 grid grid-cols-2 gap-px border-t border-border bg-border">
@@ -486,6 +487,13 @@ function DesignPage() {
                   className="text-[12px] uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground"
                 >
                   Delivery &amp; ordering guide
+                </Link>
+                <span className="text-muted-foreground/40">·</span>
+                <Link
+                  to="/cancellation-and-returns"
+                  className="text-[12px] uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Cancellation &amp; packaging
                 </Link>
               </div>
             </div>

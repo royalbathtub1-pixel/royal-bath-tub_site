@@ -21,6 +21,7 @@ export const SITEMAP_CORE_PAGES = [
   "/contact",
   "/about",
   "/faq",
+  "/cancellation-and-returns",
   "/privacy",
   "/terms",
 ];

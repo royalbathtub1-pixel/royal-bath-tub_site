@@ -164,8 +164,15 @@ function BagPage() {
               <p>{BUSINESS.deliveryPolicy}</p>
               <p>{BUSINESS.installationPolicy}</p>
               <p>
-                Payment terms (50% advance / 50% balance) and production scheduling are confirmed
-                directly in our WhatsApp conversation.
+                All units are made to order. Cancellation may be requested only before
+                manufacturing begins.{" "}
+                <Link
+                  to="/cancellation-and-returns"
+                  className="underline underline-offset-4 hover:text-foreground"
+                >
+                  Cancellation &amp; packaging policy
+                </Link>
+                .
               </p>
             </div>
           </div>

@@ -32,9 +32,12 @@ export const BUSINESS = {
   advanceRate: 0.5,
   sheetThickness: "3 mm",
   deliveryDays: "20 working days",
+  woodenCrateFee: 6000,
   warranty: "2-year warranty, excluding the motor",
   deliveryPolicy:
-    "20 working days total delivery time across Pakistan. Delivery charges are separate and depend on your delivery address.",
+    "20 working days total delivery time across Pakistan. Delivery charges are separate and depend on your delivery address. Shipments outside Lahore require wooden-crate packaging at an additional PKR 6,000 packaging charge.",
+  cancellationPolicy:
+    "All bathtubs and Jacuzzis are made to order; Royal Bath Tub does not maintain ready stock. Cancellation may be requested only before manufacturing begins. Once manufacturing starts, the order cannot be cancelled or returned. Confirmed manufacturing defects are handled through repair.",
   installationPolicy: "Royal Bath Tub does not provide installation services.",
   showroomPolicy: "Factory-direct manufacturer in Lahore. No showroom or display centre.",
 };

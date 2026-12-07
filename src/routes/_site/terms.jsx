@@ -28,8 +28,12 @@ const SECTIONS = [
     p: "All listed model prices are in Pakistani rupees (PKR). Optional Glossy Black finish — additional PKR 20,000+; final surcharge confirmed on WhatsApp. Confirmed orders follow a 50% advance / 50% balance policy, with payment instructions provided directly by our team on WhatsApp.",
   },
   {
-    h: "Delivery",
-    p: `Total delivery time is ${BUSINESS.deliveryDays}. Delivery is available nationwide across Pakistan. Delivery charges are separate from product prices and depend on your delivery address, quoted on WhatsApp.`,
+    h: "Delivery & wooden-crate packaging",
+    p: `Total delivery time is ${BUSINESS.deliveryDays}. Delivery is available nationwide across Pakistan. Delivery charges are separate from product prices and depend on your delivery address, quoted on WhatsApp. Shipments outside Lahore require wooden-crate packaging at an additional PKR 6,000 packaging charge (separate from delivery freight).`,
+  },
+  {
+    h: "Cancellation, returns & defect repair",
+    p: "All bathtubs and Jacuzzis are made to order; Royal Bath Tub does not maintain ready stock. A customer may request cancellation only before manufacturing begins. Once manufacturing has started, the order cannot be cancelled or returned. If a manufacturing defect is identified, Royal Bath Tub will repair the product. Before dispatch, Royal Bath Tub confirms the completed order with the customer and obtains customer satisfaction and approval.",
   },
   {
     h: "Installation",

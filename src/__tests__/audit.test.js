@@ -26,6 +26,7 @@ import {
 import { localBusinessLd, pageMeta, productLd } from "@/lib/seo";
 import { serializeJsonLd } from "@/components/site/JsonLd";
 import { buildSitemapXml } from "@/routes/sitemap[.]xml";
+import { resolveLeakedSitePath } from "@/routes/_site.$";
 
 const EXPECTED_CATALOGUE = [
   // Freestanding (4)
@@ -211,10 +212,13 @@ describe("SEO, structured data & content hygiene", () => {
     expect(xml).not.toContain(".pk");
     expect(xml).not.toContain("/bag");
     expect(xml).not.toContain("/track");
+    expect(xml).not.toContain("/_site/");
+    expect(xml).not.toContain("/shop");
     expect(xml).not.toContain("italian");
     expect(xml).not.toContain("<lastmod>");
     expect(xml).not.toContain("<changefreq>");
     expect(xml).not.toContain("<priority>");
+    expect(xml).toContain("https://www.royalbathtub.com/cancellation-and-returns</loc>");
     expect(xml).not.toContain("?collection=");
     for (const c of COLLECTIONS) {
       expect(xml).toContain(`https://www.royalbathtub.com${c.path}</loc>`);
@@ -229,9 +233,27 @@ describe("SEO, structured data & content hygiene", () => {
     const ld = productLd(aurora);
     expect(ld.offers.price).toBe(325600);
     expect(ld.offers.priceCurrency).toBe("PKR");
-    expect(localBusinessLd().telephone).toBe("+92 339 4777477");
-    expect(localBusinessLd()).not.toHaveProperty("priceRange");
+    expect(ld.offers).not.toHaveProperty("availability");
+    expect(ld.offers).not.toHaveProperty("shippingDetails");
+    expect(ld.offers).not.toHaveProperty("hasMerchantReturnPolicy");
+    expect(ld).not.toHaveProperty("review");
+    expect(ld).not.toHaveProperty("aggregateRating");
+
+    const orgLd = localBusinessLd();
+    expect(orgLd.telephone).toBe("+92 339 4777477");
+    expect(orgLd).not.toHaveProperty("priceRange");
+    expect(orgLd.hasMerchantReturnPolicy).toEqual({
+      "@type": "MerchantReturnPolicy",
+      merchantReturnLink: "https://www.royalbathtub.com/cancellation-and-returns",
+    });
     expect(serializeJsonLd({ test: "</script>" })).not.toContain("</script>");
+
+    expect(resolveLeakedSitePath("collections/rectangular-jacuzzi")).toBe("/collections/rectangular-jacuzzi");
+    expect(resolveLeakedSitePath("guides/jacuzzi-installation-pakistan")).toBe("/guides/jacuzzi-installation-pakistan");
+    expect(resolveLeakedSitePath("designs/")).toBe("/designs");
+    expect(resolveLeakedSitePath("designs/sabrin")).toBe("/designs/sabrin");
+    expect(resolveLeakedSitePath("non-existent-page")).toBeNull();
+    expect(BUSINESS.woodenCrateFee).toBe(6000);
 
     const bagMeta = pageMeta({ title: "Bag", description: "Bag", path: "/bag", noindex: true });
     expect(bagMeta.meta.some((m) => m.name === "robots" && m.content === "noindex, nofollow")).toBe(true);

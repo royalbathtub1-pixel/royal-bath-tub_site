@@ -33,10 +33,17 @@ export const Route = createFileRoute("/_site/guides/delivery-and-ordering-guide"
           ],
         },
         {
-          h: "20 working days delivery & separate freight",
+          h: "20 working days delivery, freight & wooden-crate packaging",
           p: [
             `${BUSINESS.deliveryDays} total delivery time. Delivery is available nationwide across Pakistan.`,
-            "Delivery charges are separate from the product price and depend on your delivery address. Share your city and address on WhatsApp so we can provide the applicable freight quotation.",
+            "Delivery charges are separate from the product price and depend on your delivery address, quoted on WhatsApp. Shipments outside Lahore require wooden-crate packaging at an additional PKR 6,000 packaging charge (separate from delivery freight).",
+          ],
+        },
+        {
+          h: "Cancellation, pre-dispatch approval & defect repair",
+          p: [
+            "All bathtubs and Jacuzzis are made to order; Royal Bath Tub does not maintain ready stock. Cancellation may be requested only before manufacturing begins. Once manufacturing has started, the order cannot be cancelled or returned.",
+            "Before dispatch, Royal Bath Tub confirms the completed order with the customer and obtains satisfaction and approval. If a manufacturing defect is identified, Royal Bath Tub will repair the product.",
           ],
         },
         {
@@ -48,6 +55,7 @@ export const Route = createFileRoute("/_site/guides/delivery-and-ordering-guide"
       ]}
       related={[
         { label: "Prices in Pakistan", to: "/guides/jacuzzi-prices-pakistan" },
+        { label: "Cancellation & packaging policy", to: "/cancellation-and-returns" },
         { label: "Installation guide", to: "/guides/jacuzzi-installation-pakistan" },
         { label: "Enquiry bag", to: "/bag" },
         { label: "Browse designs", to: "/designs" },

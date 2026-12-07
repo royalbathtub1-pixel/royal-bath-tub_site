@@ -35,8 +35,12 @@ const FAQS = [
     a: `Total delivery time is ${BUSINESS.deliveryDays}.`,
   },
   {
-    q: "How much are delivery charges?",
-    a: "Delivery is available nationwide across Pakistan. Delivery charges are separate from the product price and depend on your delivery address. Share your city and address on WhatsApp for the applicable freight quote.",
+    q: "How much are delivery charges and wooden-crate packaging?",
+    a: "Delivery is available nationwide across Pakistan. Delivery charges are separate from the product price and depend on your delivery address. Shipments outside Lahore require wooden-crate packaging at an additional PKR 6,000 packaging charge (separate from delivery freight). Share your city and address on WhatsApp for the applicable quote.",
+  },
+  {
+    q: "What is your cancellation and defect policy?",
+    a: "All bathtubs and Jacuzzis are made to order; Royal Bath Tub does not maintain ready stock. You may request cancellation only before manufacturing begins. Once manufacturing has started, orders cannot be cancelled or returned. If a manufacturing defect is identified, Royal Bath Tub will repair the product. Before dispatch, we confirm the completed order with you for satisfaction and approval.",
   },
   {
     q: "Do you provide installation?",

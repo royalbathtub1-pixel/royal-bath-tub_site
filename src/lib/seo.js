@@ -89,6 +89,10 @@ export function localBusinessLd() {
     },
     foundingDate: BUSINESS.foundedYear,
     openingHours: "Mo-Sa 10:00-20:00",
+    hasMerchantReturnPolicy: {
+      "@type": "MerchantReturnPolicy",
+      merchantReturnLink: `${SITE_URL}/cancellation-and-returns`,
+    },
   };
 }
 
@@ -123,7 +127,6 @@ export function productLd(design) {
       url: `${SITE_URL}/designs/${design.slug}`,
       price: design.price,
       priceCurrency: "PKR",
-      availability: "https://schema.org/PreOrder",
       seller: {
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
