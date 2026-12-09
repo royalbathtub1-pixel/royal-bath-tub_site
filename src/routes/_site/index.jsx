@@ -13,13 +13,26 @@ import { pageMeta, localBusinessLd, itemListLd } from "@/lib/seo";
 import JsonLd from "@/components/site/JsonLd";
 
 export const Route = createFileRoute("/_site/")({
-  head: () =>
-    pageMeta({
+  head: () => {
+    const meta = pageMeta({
       title: "Royal Bath Tub | Jacuzzi & Bathtub Manufacturer in Lahore Since 2009",
       description:
         "Factory-direct manufacturer of 32 Jacuzzi and freestanding bathtub moulds in Lahore, Pakistan. 3 mm acrylic sheet, 20 working days total delivery time, and 2-year warranty excluding motor.",
       path: "/",
-    }),
+    });
+    return {
+      ...meta,
+      links: [
+        ...(meta.links || []),
+        {
+          rel: "preload",
+          as: "image",
+          href: "/images/editorial/hero-bg.webp",
+          fetchPriority: "high",
+        },
+      ],
+    };
+  },
   component: Home,
 });
 
