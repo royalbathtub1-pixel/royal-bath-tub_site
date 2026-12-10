@@ -14,6 +14,7 @@ export function pageMeta({
   description,
   path,
   image = HERO_IMAGE,
+  imageAlt,
   type = "website",
   noindex = false,
 }) {
@@ -42,6 +43,9 @@ export function pageMeta({
   }
   if (absoluteImage) {
     meta.push({ property: "og:image", content: absoluteImage });
+    if (imageAlt) {
+      meta.push({ property: "og:image:alt", content: imageAlt });
+    }
     meta.push({ name: "twitter:image", content: absoluteImage });
   }
 
@@ -59,8 +63,9 @@ export function localBusinessLd() {
     "@type": "LocalBusiness",
     "@id": `${SITE_URL}/#organization`,
     name: BUSINESS.name,
-    alternateName: BUSINESS.legalName,
+    alternateName: [BUSINESS.legalName, "Royal Bathtub"],
     description: `Factory-direct manufacturer of bathtubs and Jacuzzis in Lahore, Pakistan since ${BUSINESS.foundedYear}. 32 active moulds built from ${BUSINESS.sheetThickness} acrylic sheet, ${BUSINESS.deliveryDays} nationwide delivery, and a ${BUSINESS.warranty}.`,
+    logo: toAbsoluteUrl("/logo/logo.webp"),
     image: toAbsoluteUrl(HERO_IMAGE),
     url: `${SITE_URL}/`,
     telephone: BUSINESS.telephone,

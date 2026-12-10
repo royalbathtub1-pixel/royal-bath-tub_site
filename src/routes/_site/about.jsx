@@ -10,10 +10,12 @@ import { BUSINESS } from "@/lib/business";
 export const Route = createFileRoute("/_site/about")({
   head: () =>
     pageMeta({
-      title: `Our Story | Factory Direct Since ${BUSINESS.foundedYear}`,
-      description: `Royal Bath Tub manufactures 32 active Jacuzzi and freestanding bathtub moulds on Bedian Road, Lahore. ${BUSINESS.sheetThickness} acrylic sheet, ${BUSINESS.deliveryDays} nationwide delivery, and a ${BUSINESS.warranty}.`,
+      title: "About Royal Bath Tub | Jacuzzi & Bathtub Manufacturer in Lahore",
+      description:
+        "Established in 2009, Royal Bath Tub manufactures 32 fixed-mould bathtub and Jacuzzi designs in Lahore, with 3 mm acrylic and delivery across Pakistan.",
       path: "/about",
       image: WORKSHOP_IMAGE,
+      imageAlt: "Royal Bath Tub manufacturing workshop in Lahore",
     }),
   component: AboutPage,
 });
@@ -54,8 +56,8 @@ function AboutPage() {
       <JsonLd data={localBusinessLd()} />
       <PageIntro
         eyebrow="Our story"
-        title={`Manufactured in Lahore since ${BUSINESS.foundedYear}.`}
-        body="32 active moulds across freestanding bathtubs, corner Jacuzzis, and rectangular Jacuzzis—built to order on Bedian Road, Lahore."
+        title={`Royal Bath Tub: Bathtub & Jacuzzi manufacturer in Lahore since ${BUSINESS.foundedYear}.`}
+        body="32 active moulds across freestanding bathtubs, corner Jacuzzis, and rectangular Jacuzzis—made to order on Bedian Road, Lahore."
       />
 
       <div className="shell pb-24 lg:pb-32">
@@ -73,13 +75,49 @@ function AboutPage() {
             <div className="flex h-full flex-col justify-center">
               <p className="text-[15px] leading-[1.8] text-muted-foreground">
                 Royal Bath Tub operates from our manufacturing facility on Bedian Road, Dera
-                Chahal, Lahore. There is no separate showroom or display centre; every unit is
-                ordered factory-direct against one of our 32 active moulds.
+                Chahal, Lahore. There is no separate showroom or display centre. Every unit is
+                made to order using one of our 32 fixed mould sizes. Custom dimensions are not
+                offered.
               </p>
               <p className="mt-5 text-[15px] leading-[1.8] text-muted-foreground">
-                Total delivery time is {BUSINESS.deliveryDays} nationwide across Pakistan, with
+                Explore our{" "}
+                <Link
+                  to="/collections/corner-jacuzzi"
+                  className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
+                >
+                  corner Jacuzzis
+                </Link>
+                ,{" "}
+                <Link
+                  to="/collections/rectangular-jacuzzi"
+                  className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
+                >
+                  rectangular Jacuzzis
+                </Link>
+                , and{" "}
+                <Link
+                  to="/collections/freestanding-bathtubs"
+                  className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
+                >
+                  freestanding bathtubs
+                </Link>
+                . Total delivery time is {BUSINESS.deliveryDays} nationwide across Pakistan, with
                 delivery charges quoted separately based on your delivery address. Installation is
-                not provided. Every unit carries a {BUSINESS.warranty}.
+                not provided. Every unit carries a {BUSINESS.warranty}. See our{" "}
+                <Link
+                  to="/guides/delivery-and-ordering-guide"
+                  className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
+                >
+                  delivery and ordering guide
+                </Link>{" "}
+                or{" "}
+                <Link
+                  to="/contact"
+                  className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
+                >
+                  contact the Lahore factory
+                </Link>{" "}
+                on WhatsApp.
               </p>
             </div>
           </Reveal>

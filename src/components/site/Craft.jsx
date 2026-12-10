@@ -42,19 +42,24 @@ export default function Craft() {
               Factory direct.
             </h2>
             <p className="mt-7 max-w-[46ch] text-[15px] leading-[1.75] text-muted-foreground">
-              Royal Bath Tub manufactures bathtubs and Jacuzzis at our Bedian Road, Lahore
-              workshop. Each shell is built from {BUSINESS.sheetThickness} acrylic sheet on a
-              stainless steel frame, with no separate showroom or dealer markup.
+              Established in {BUSINESS.foundedYear}, Royal Bath Tub is a bathtub and Jacuzzi
+              manufacturer based on Bedian Road in Lahore, Pakistan. Every unit is made to order
+              from 32 active fixed mould sizes—custom dimensions are not offered—using{" "}
+              {BUSINESS.sheetThickness} sanitary acrylic on a stainless steel frame, with no
+              separate showroom or dealer markup.
             </p>
             <p className="mt-4 max-w-[46ch] text-[15px] leading-[1.75] text-muted-foreground">
-              Every order is covered by a {BUSINESS.warranty}. Delivery takes{" "}
-              {BUSINESS.deliveryDays} nationwide across Pakistan, with freight charges quoted
-              separately by delivery address. Installation is not provided.
+              Every order carries a {BUSINESS.warranty}. Total delivery time is{" "}
+              {BUSINESS.deliveryDays} across Pakistan, with freight charges quoted separately by
+              delivery address. Installation is not provided.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
               <Link to="/designs" className="btn btn-ink">
                 Browse designs
+              </Link>
+              <Link to="/about" className="btn btn-ghost">
+                Read our factory story
               </Link>
               <Link to="/contact" className="btn btn-ghost">
                 Talk to the factory

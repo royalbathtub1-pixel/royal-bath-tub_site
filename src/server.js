@@ -27,6 +27,11 @@ export default {
       return new Response("Not Found", { status: 404 });
     }
 
+    // Avoid a 307 trailing-slash hop before the /delivery-installation 308 redirect.
+    if (pathname === "/delivery-installation/") {
+      return Response.redirect(new URL("/guides/delivery-and-ordering-guide", url.origin), 308);
+    }
+
     return handler(request, ...args);
   },
 };

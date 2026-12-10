@@ -34,10 +34,10 @@ export default function Hero() {
             </h1>
 
             <p className="mt-6 max-w-[44ch] text-[15px] leading-[1.65] text-muted-foreground sm:text-[16px]">
-              Corner Jacuzzis, rectangular Jacuzzis, and freestanding bathtubs manufactured in{" "}
-              {BUSINESS.sheetThickness} acrylic sheet on a stainless steel frame in Lahore.
-              Factory-direct pricing, {BUSINESS.deliveryDays} nationwide delivery across Pakistan,
-              and a 2-year warranty, excluding the motor.
+              Royal Bath Tub manufactures corner Jacuzzis, rectangular Jacuzzis, and freestanding
+              bathtubs in {BUSINESS.sheetThickness} acrylic sheet on a stainless steel frame in
+              Lahore. Factory-direct pricing, {BUSINESS.deliveryDays} nationwide delivery across
+              Pakistan, and a 2-year warranty, excluding the motor.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">

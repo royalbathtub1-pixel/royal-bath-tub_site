@@ -15,10 +15,11 @@ import JsonLd from "@/components/site/JsonLd";
 export const Route = createFileRoute("/_site/")({
   head: () => {
     const meta = pageMeta({
-      title: "Royal Bath Tub | Jacuzzi & Bathtub Manufacturer in Lahore Since 2009",
+      title: "Royal Bath Tub | Jacuzzi & Bathtub Manufacturer in Lahore, Pakistan",
       description:
-        "Factory-direct manufacturer of 32 Jacuzzi and freestanding bathtub moulds in Lahore, Pakistan. 3 mm acrylic sheet, 20 working days total delivery time, and 2-year warranty excluding motor.",
+        "Lahore bathtub & Jacuzzi manufacturer since 2009. 32 fixed moulds, 3 mm acrylic, 20 working days delivery across Pakistan. 2-year warranty, excluding motor.",
       path: "/",
+      imageAlt: "Royal Bath Tub acrylic Jacuzzi bathtub",
     });
     return {
       ...meta,
