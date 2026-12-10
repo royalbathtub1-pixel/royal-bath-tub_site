@@ -74,6 +74,15 @@ const MANUFACTURER_FAQS = [
   },
 ];
 
+const COLLECTION_SUMMARIES = {
+  freestanding:
+    "Four freestanding moulds: three soaking-only bathtubs (Victoria, Pearl, Swan) without jets or a motor, and Luna, a freestanding Jacuzzi model.",
+  corner:
+    "Sixteen corner Jacuzzi moulds from 40 × 40 to 63 × 63 inches, generally starting with four base jets (up to six where supported). Motor configuration varies by model.",
+  rectangular:
+    "Twelve rectangular Jacuzzi moulds from 59 × 32 to 72 × 42 inches, generally starting with four base jets (up to six where supported). Motor configuration varies by model.",
+};
+
 const KEY_SPECS = [
   { k: "Established", v: `${BUSINESS.foundedYear} · Lahore` },
   { k: "Active moulds", v: "32 fixed mould sizes" },
@@ -222,7 +231,7 @@ function BathtubManufacturerPage() {
                     </span>
                   </div>
                   <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
-                    {c.blurb}
+                    {COLLECTION_SUMMARIES[c.slug] || c.blurb}
                   </p>
                   <p className="mt-2 text-[12.5px] text-foreground underline decoration-border underline-offset-4 group-hover:decoration-foreground">
                     Explore {c.name.toLowerCase()} (from {pkr(c.from)})
