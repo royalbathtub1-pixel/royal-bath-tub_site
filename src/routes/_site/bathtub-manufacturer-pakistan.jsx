@@ -50,11 +50,11 @@ const MANUFACTURER_FAQS = [
   },
   {
     q: "Which materials are used in manufacturing?",
-    a: `All shells are formed from ${BUSINESS.sheetThickness} sanitary acrylic sheet and supported by a stainless steel frame. Jacuzzi-capable models include 4 standard base jets (expandable up to 6), a 1 HP motor, on/off switch, speed control, waterfall, hand shower, and hot & cold mixer controls.`,
+    a: `All shells are formed from ${BUSINESS.sheetThickness} sanitary acrylic sheet and supported by a stainless steel frame. Jacuzzi-capable models (Luna, 16 corner, and 12 rectangular designs) generally start with 4 base jets and may be extended up to 6 jets where supported; motor configuration varies by model, so confirm the specifications for your selected design. Soaking-only freestanding models (Victoria, Pearl, and Swan) do not include jets or a motor.`,
   },
   {
     q: "Do you deliver outside Lahore?",
-    a: `Yes. Nationwide delivery is available across Pakistan. Freight charges are quoted separately based on your delivery address, and shipments outside Lahore require wooden-crate packaging at an additional ${pkr(BUSINESS.woodenCrateFee)} charge.`,
+    a: "Yes. Nationwide delivery is available across Pakistan. Packaging and delivery charges are quoted separately based on the destination and order requirements.",
   },
   {
     q: "How long does an order take?",
@@ -246,10 +246,10 @@ function BathtubManufacturerPage() {
               />
             </div>
             <p className="mt-4 text-[12.5px] text-muted-foreground">
-              Standard configuration on Jacuzzi-capable models (Luna, 16 corner, and 12 rectangular
-              models; soaking-only models Victoria, Pearl, and Swan exclude jets and motor): 4 base
-              jets (expandable up to 6), 1 HP motor, on/off switch, speed control, waterfall, hand
-              shower, and hot &amp; cold mixer controls.
+              Jacuzzi-capable models (Luna, 16 corner, and 12 rectangular designs) generally start
+              with 4 base jets and may be extended up to 6 jets where supported. Motor configuration
+              varies by model; confirm the specifications for your selected design. Soaking-only
+              freestanding models (Victoria, Pearl, and Swan) exclude jets and a motor.
             </p>
           </div>
 
@@ -262,9 +262,9 @@ function BathtubManufacturerPage() {
               <p className="mt-4 text-[15px] leading-[1.8] text-muted-foreground">
                 Every bathtub and Jacuzzi shell is formed using {BUSINESS.sheetThickness} sanitary
                 acrylic sheet and mounted on a stainless steel support frame. Soaking-only
-                freestanding models (Victoria, Pearl, and Swan) focus on clean shell geometry, while
-                Luna and all 28 corner and rectangular Jacuzzi models are factory-fitted with our
-                standard 4-jet hydro-massage system.
+                freestanding models (Victoria, Pearl, and Swan) have no jets or motor, while Luna
+                and our 28 corner and rectangular Jacuzzi models are factory-built as Jacuzzi units
+                generally starting with 4 base jets (up to 6 where supported).
               </p>
             </div>
 
@@ -319,10 +319,9 @@ function BathtubManufacturerPage() {
                 to begin manufacturing, with the remaining 50% balance due on delivery.
               </li>
               <li>
-                <strong className="font-medium text-foreground">Freight &amp; crating:</strong>{" "}
-                Delivery charges are separate and quoted by destination address. Orders outside
-                Lahore require wooden-crate packaging at an additional {pkr(BUSINESS.woodenCrateFee)}{" "}
-                charge.
+                <strong className="font-medium text-foreground">Freight &amp; packaging:</strong>{" "}
+                Packaging and delivery charges are quoted separately based on the destination and
+                order requirements.
               </li>
               <li>
                 <strong className="font-medium text-foreground">Installation policy:</strong> Royal
