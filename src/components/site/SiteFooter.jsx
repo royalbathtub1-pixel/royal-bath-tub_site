@@ -13,6 +13,7 @@ const EXPLORE = [
 
 const SERVICE = [
   { label: "Contact & Factory", to: "/contact" },
+  { label: "Bathtub Manufacturing", to: "/bathtub-manufacturer-pakistan" },
   { label: "Jacuzzi Prices", to: "/guides/jacuzzi-prices-pakistan" },
   { label: "Delivery & Ordering", to: "/guides/delivery-and-ordering-guide" },
   { label: "Questions", to: "/faq" },

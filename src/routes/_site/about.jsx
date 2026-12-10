@@ -117,7 +117,14 @@ function AboutPage() {
                 >
                   contact the Lahore factory
                 </Link>{" "}
-                on WhatsApp.
+                on WhatsApp. You can also review our{" "}
+                <Link
+                  to="/bathtub-manufacturer-pakistan"
+                  className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
+                >
+                  bathtub manufacturing process in Pakistan
+                </Link>
+                .
               </p>
             </div>
           </Reveal>
