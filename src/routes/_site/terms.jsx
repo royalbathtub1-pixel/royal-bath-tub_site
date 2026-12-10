@@ -28,8 +28,8 @@ const SECTIONS = [
     p: "All listed model prices are in Pakistani rupees (PKR). Optional Glossy Black finish — additional PKR 20,000+; final surcharge confirmed on WhatsApp. Confirmed orders follow a 50% advance / 50% balance policy, with payment instructions provided directly by our team on WhatsApp.",
   },
   {
-    h: "Delivery & wooden-crate packaging",
-    p: `Total delivery time is ${BUSINESS.deliveryDays}. Delivery is available nationwide across Pakistan. Delivery charges are separate from product prices and depend on your delivery address, quoted on WhatsApp. Shipments outside Lahore require wooden-crate packaging at an additional PKR 6,000 packaging charge (separate from delivery freight).`,
+    h: "Delivery & packaging",
+    p: `Total delivery time is ${BUSINESS.deliveryDays}. Delivery is available nationwide across Pakistan. Packaging and delivery charges are quoted separately based on the destination and order requirements, and confirmed on WhatsApp.`,
   },
   {
     h: "Cancellation, returns & defect repair",

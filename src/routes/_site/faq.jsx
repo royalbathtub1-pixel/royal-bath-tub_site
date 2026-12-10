@@ -35,8 +35,8 @@ const FAQS = [
     a: `Total delivery time is ${BUSINESS.deliveryDays}.`,
   },
   {
-    q: "How much are delivery charges and wooden-crate packaging?",
-    a: "Delivery is available nationwide across Pakistan. Delivery charges are separate from the product price and depend on your delivery address. Shipments outside Lahore require wooden-crate packaging at an additional PKR 6,000 packaging charge (separate from delivery freight). Share your city and address on WhatsApp for the applicable quote.",
+    q: "How much are delivery and packaging charges?",
+    a: "Delivery is available nationwide across Pakistan. Packaging and delivery charges are quoted separately based on the destination and order requirements. Share your city and address on WhatsApp for the applicable quote.",
   },
   {
     q: "What is your cancellation and defect policy?",

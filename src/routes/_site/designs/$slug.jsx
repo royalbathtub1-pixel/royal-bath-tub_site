@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { Clock, ShieldCheck, Truck, Layers, Copy, Check } from "lucide-react";
 import { Image } from "@/components/ui/image";
@@ -39,6 +39,11 @@ const TRUST = [
 ];
 
 export const Route = createFileRoute("/_site/designs/$slug")({
+  beforeLoad: ({ params }) => {
+    if (params.slug?.toLowerCase() === "italian") {
+      throw redirect({ to: "/collections/rectangular-jacuzzi", statusCode: 301 });
+    }
+  },
   loader: ({ params }) => {
     const design = getDesign(params.slug);
     if (!design) {
@@ -499,9 +504,9 @@ function DesignPage() {
               </div>
 
               <p className="mt-3 text-[12px] leading-relaxed text-muted-foreground">
-                {BUSINESS.deliveryDays} total delivery time across Pakistan. Delivery charges are
-                separate and depend on your address. Shipments outside Lahore require wooden-crate
-                packaging (additional PKR 6,000 packaging charge). Installation is not provided.
+                {BUSINESS.deliveryDays} total delivery time across Pakistan. Packaging and delivery
+                charges are quoted separately based on the destination and order requirements.
+                Installation is not provided.
               </p>
 
               <div className="mt-9 grid grid-cols-2 gap-px border-t border-border bg-border">

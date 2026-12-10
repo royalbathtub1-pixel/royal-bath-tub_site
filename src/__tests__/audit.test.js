@@ -253,7 +253,8 @@ describe("SEO, structured data & content hygiene", () => {
     expect(resolveLeakedSitePath("designs/")).toBe("/designs");
     expect(resolveLeakedSitePath("designs/sabrin")).toBe("/designs/sabrin");
     expect(resolveLeakedSitePath("non-existent-page")).toBeNull();
-    expect(BUSINESS.woodenCrateFee).toBe(6000);
+    expect(BUSINESS).not.toHaveProperty("woodenCrateFee");
+    expect(BUSINESS.deliveryPolicy).not.toMatch(/6,000|wooden-crate/i);
 
     const bagMeta = pageMeta({ title: "Bag", description: "Bag", path: "/bag", noindex: true });
     expect(bagMeta.meta.some((m) => m.name === "robots" && m.content === "noindex, nofollow")).toBe(true);

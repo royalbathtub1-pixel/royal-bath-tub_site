@@ -50,7 +50,7 @@ const MANUFACTURER_FAQS = [
   },
   {
     q: "Which materials are used in manufacturing?",
-    a: `All shells are formed from ${BUSINESS.sheetThickness} sanitary acrylic sheet and supported by a stainless steel frame. Jacuzzi-capable models (Luna, 16 corner, and 12 rectangular designs) generally start with 4 base jets and may be extended up to 6 jets where supported; motor configuration varies by model, so confirm the specifications for your selected design. Soaking-only freestanding models (Victoria, Pearl, and Swan) do not include jets or a motor.`,
+    a: `All shells are formed from ${BUSINESS.sheetThickness} sanitary acrylic sheet and supported by a stainless steel frame. All Jacuzzi-capable models include a 1 HP motor. Victoria, Pearl and Swan are soaking-only freestanding bathtubs and do not include a motor or Jacuzzi jet system. Jacuzzi-capable models (Luna, 16 corner, and 12 rectangular designs) start with 4 standard base jets (up to 6 where supported).`,
   },
   {
     q: "Do you deliver outside Lahore?",
@@ -76,11 +76,11 @@ const MANUFACTURER_FAQS = [
 
 const COLLECTION_SUMMARIES = {
   freestanding:
-    "Four freestanding moulds: three soaking-only bathtubs (Victoria, Pearl, Swan) without jets or a motor, and Luna, a freestanding Jacuzzi model.",
+    "Four freestanding moulds: three soaking-only bathtubs (Victoria, Pearl, Swan) without a motor or Jacuzzi jet system, and Luna, a freestanding Jacuzzi model with a 1 HP motor.",
   corner:
-    "Sixteen corner Jacuzzi moulds from 40 × 40 to 63 × 63 inches, generally starting with four base jets (up to six where supported). Motor configuration varies by model.",
+    "Sixteen corner Jacuzzi moulds from 40 × 40 to 63 × 63 inches, each equipped with a 1 HP motor and 4 standard base jets (up to 6 total where supported).",
   rectangular:
-    "Twelve rectangular Jacuzzi moulds from 59 × 32 to 72 × 42 inches, generally starting with four base jets (up to six where supported). Motor configuration varies by model.",
+    "Twelve rectangular Jacuzzi moulds from 59 × 32 to 72 × 42 inches, each equipped with a 1 HP motor and 4 standard base jets (up to 6 total where supported).",
 };
 
 const KEY_SPECS = [
@@ -255,10 +255,8 @@ function BathtubManufacturerPage() {
               />
             </div>
             <p className="mt-4 text-[12.5px] text-muted-foreground">
-              Jacuzzi-capable models (Luna, 16 corner, and 12 rectangular designs) generally start
-              with 4 base jets and may be extended up to 6 jets where supported. Motor configuration
-              varies by model; confirm the specifications for your selected design. Soaking-only
-              freestanding models (Victoria, Pearl, and Swan) exclude jets and a motor.
+              All Jacuzzi-capable models include a 1 HP motor. Victoria, Pearl and Swan are
+              soaking-only freestanding bathtubs and do not include a motor or Jacuzzi jet system.
             </p>
           </div>
 
@@ -272,8 +270,8 @@ function BathtubManufacturerPage() {
                 Every bathtub and Jacuzzi shell is formed using {BUSINESS.sheetThickness} sanitary
                 acrylic sheet and mounted on a stainless steel support frame. Soaking-only
                 freestanding models (Victoria, Pearl, and Swan) have no jets or motor, while Luna
-                and our 28 corner and rectangular Jacuzzi models are factory-built as Jacuzzi units
-                generally starting with 4 base jets (up to 6 where supported).
+                and our 28 corner and rectangular Jacuzzi models are factory-built with a 1 HP motor
+                and 4 standard base jets (up to 6 where supported).
               </p>
             </div>
 

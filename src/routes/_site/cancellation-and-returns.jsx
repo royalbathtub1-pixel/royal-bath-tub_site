@@ -2,14 +2,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import PageIntro from "@/components/site/PageIntro";
 import { pageMeta } from "@/lib/seo";
 import { BUSINESS, WHATSAPP_NUMBER } from "@/lib/business";
-import { pkr } from "@/lib/format";
 
 export const Route = createFileRoute("/_site/cancellation-and-returns")({
   head: () =>
     pageMeta({
       title: "Cancellation, Delivery & Packaging Policy",
       description:
-        "Made-to-order manufacturing, pre-manufacturing cancellation, defect repair, wooden-crate packaging (PKR 6,000 outside Lahore), and 20 working days delivery policy.",
+        "Made-to-order manufacturing, pre-manufacturing cancellation, defect repair, packaging and delivery quotes, and 20 working days delivery policy.",
       path: "/cancellation-and-returns",
     }),
   component: CancellationAndReturnsPage,
@@ -33,8 +32,8 @@ const SECTIONS = [
     p: "Before dispatch, Royal Bath Tub confirms the completed order with the customer and obtains customer satisfaction and approval.",
   },
   {
-    h: "Delivery & wooden-crate packaging",
-    p: `Total delivery time is ${BUSINESS.deliveryDays} across Pakistan. Delivery charges are separate from the product price, vary according to your delivery address, and are confirmed on WhatsApp (${WHATSAPP_NUMBER}). Shipments outside Lahore require wooden-crate packaging at an additional ${pkr(BUSINESS.woodenCrateFee)} packaging charge (separate from delivery freight).`,
+    h: "Delivery & packaging",
+    p: `Total delivery time is ${BUSINESS.deliveryDays} across Pakistan. Packaging and delivery charges are quoted separately based on the destination and order requirements, and confirmed on WhatsApp (${WHATSAPP_NUMBER}).`,
   },
   {
     h: "Installation & warranty",
@@ -48,7 +47,7 @@ function CancellationAndReturnsPage() {
       <PageIntro
         eyebrow="Policy"
         title="Cancellation, delivery & packaging."
-        body="Clear terms for made-to-order manufacturing, pre-manufacturing cancellation, defect repair, and wooden-crate packaging."
+        body="Clear terms for made-to-order manufacturing, pre-manufacturing cancellation, defect repair, and delivery packaging."
       />
       <div className="shell max-w-[760px] pb-24 lg:pb-32">
         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">

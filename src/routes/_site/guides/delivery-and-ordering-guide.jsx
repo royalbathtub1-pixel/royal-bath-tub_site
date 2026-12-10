@@ -33,10 +33,10 @@ export const Route = createFileRoute("/_site/guides/delivery-and-ordering-guide"
           ],
         },
         {
-          h: "20 working days delivery, freight & wooden-crate packaging",
+          h: "20 working days delivery, freight & packaging",
           p: [
             `${BUSINESS.deliveryDays} total delivery time. Delivery is available nationwide across Pakistan.`,
-            "Delivery charges are separate from the product price and depend on your delivery address, quoted on WhatsApp. Shipments outside Lahore require wooden-crate packaging at an additional PKR 6,000 packaging charge (separate from delivery freight).",
+            "Packaging and delivery charges are quoted separately based on the destination and order requirements.",
           ],
         },
         {
