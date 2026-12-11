@@ -33,7 +33,7 @@ const SECTIONS = [
   },
   {
     h: "Delivery & packaging",
-    p: `Total delivery time is ${BUSINESS.deliveryDays} across Pakistan. Packaging and delivery charges are quoted separately based on the destination and order requirements, and confirmed on WhatsApp (${WHATSAPP_NUMBER}).`,
+    p: `Total delivery time is ${BUSINESS.deliveryDays} across Pakistan. Packaging and delivery charges are quoted separately based on the destination and order requirements. Final charges are confirmed with the customer on WhatsApp (${WHATSAPP_NUMBER}).`,
   },
   {
     h: "Installation & warranty",
