@@ -337,7 +337,10 @@ export default function CollectionPage({
                   <AccordionTrigger className="py-5 text-left text-[15.5px] tracking-[-0.01em] hover:no-underline">
                     {f.q}
                   </AccordionTrigger>
-                  <AccordionContent className="pb-5 text-[14px] leading-[1.8] text-muted-foreground">
+                  <AccordionContent
+                    forceMount
+                    className="pb-5 text-[14px] leading-[1.8] text-muted-foreground data-[state=closed]:hidden"
+                  >
                     {f.a}
                   </AccordionContent>
                 </AccordionItem>
