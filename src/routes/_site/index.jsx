@@ -9,7 +9,7 @@ import Process from "@/components/site/Process";
 import Craft from "@/components/site/Craft";
 import Consult from "@/components/site/Consult";
 import { DESIGNS } from "@/lib/designs";
-import { pageMeta, localBusinessLd, itemListLd } from "@/lib/seo";
+import { pageMeta, localBusinessLd, itemListLd, webSiteLd } from "@/lib/seo";
 import JsonLd from "@/components/site/JsonLd";
 
 export const Route = createFileRoute("/_site/")({
@@ -40,6 +40,7 @@ export const Route = createFileRoute("/_site/")({
 function Home() {
   return (
     <>
+      <JsonLd data={webSiteLd()} />
       <JsonLd data={localBusinessLd()} />
       <JsonLd data={itemListLd(DESIGNS)} />
       <Hero />

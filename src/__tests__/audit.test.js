@@ -23,7 +23,7 @@ import {
   formatBagOrderText,
   formatProductOrderText,
 } from "@/lib/whatsapp";
-import { collectionPageLd, localBusinessLd, pageMeta, productLd } from "@/lib/seo";
+import { collectionPageLd, localBusinessLd, pageMeta, productLd, webSiteLd } from "@/lib/seo";
 import { serializeJsonLd } from "@/components/site/JsonLd";
 import { buildSitemapXml } from "@/routes/sitemap[.]xml";
 import { resolveLeakedSitePath } from "@/routes/_site.$";
@@ -218,6 +218,7 @@ describe("SEO, structured data & content hygiene", () => {
     expect(xml).not.toContain("<lastmod>");
     expect(xml).not.toContain("<changefreq>");
     expect(xml).not.toContain("<priority>");
+    expect(xml).toContain("https://www.royalbathtub.com/studio</loc>");
     expect(xml).toContain("https://www.royalbathtub.com/cancellation-and-returns</loc>");
     expect(xml).not.toContain("?collection=");
     for (const c of COLLECTIONS) {
@@ -246,10 +247,19 @@ describe("SEO, structured data & content hygiene", () => {
       "@type": "MerchantReturnPolicy",
       merchantReturnLink: "https://www.royalbathtub.com/cancellation-and-returns",
     });
+
+    const siteLd = webSiteLd();
+    expect(siteLd["@type"]).toBe("WebSite");
+    expect(siteLd.name).toBe("Royal Bath Tub");
+    expect(siteLd.alternateName).toBe("RBT");
+    expect(siteLd.url).toBe("https://www.royalbathtub.com/");
+    expect(siteLd.publisher["@id"]).toBe("https://www.royalbathtub.com/#organization");
+
     expect(serializeJsonLd({ test: "</script>" })).not.toContain("</script>");
 
     expect(resolveLeakedSitePath("collections/rectangular-jacuzzi")).toBe("/collections/rectangular-jacuzzi");
     expect(resolveLeakedSitePath("guides/jacuzzi-installation-pakistan")).toBe("/guides/jacuzzi-installation-pakistan");
+    expect(resolveLeakedSitePath("studio")).toBe("/studio");
     expect(resolveLeakedSitePath("designs/")).toBe("/designs");
     expect(resolveLeakedSitePath("designs/sabrin")).toBe("/designs/sabrin");
     expect(resolveLeakedSitePath("non-existent-page")).toBeNull();

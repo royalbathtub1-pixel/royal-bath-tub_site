@@ -8,12 +8,12 @@ import { useCart } from "@/lib/cart";
 import { trackWhatsAppClick } from "@/lib/analytics";
 
 const NAV = [
-  { label: "Discover", to: "/" },
-  { label: "Designs", to: "/designs" },
-  { label: "Guides", to: "/guides" },
-  { label: "Studio", to: "/", hash: "studio" },
-  { label: "Process", to: "/", hash: "process" },
-  { label: "Craft", to: "/", hash: "craft" },
+  { label: "Freestanding Bathtubs", to: "/collections/freestanding-bathtubs" },
+  { label: "Corner Jacuzzi", to: "/collections/corner-jacuzzi" },
+  { label: "Rectangular Jacuzzi", to: "/collections/rectangular-jacuzzi" },
+  { label: "All Designs", to: "/designs" },
+  { label: "The Studio", to: "/studio" },
+  { label: "Prices & Ordering", to: "/guides/jacuzzi-prices-pakistan" },
 ];
 
 export default function SiteHeader() {
@@ -65,14 +65,14 @@ export default function SiteHeader() {
             <img src="/logo/logo.webp" alt="Royal Bath Tub" className="h-9 w-auto object-contain" />
           </Link>
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-9 md:flex">
+          <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex xl:gap-7">
             {NAV.map((item) => (
               <Link
                 key={item.label}
                 to={item.to}
                 hash={item.hash}
                 className={cn(
-                  "relative py-2 text-[13px] tracking-[-0.01em] text-muted-foreground transition-colors hover:text-foreground",
+                  "relative whitespace-nowrap py-2 text-[12.5px] tracking-[-0.01em] text-muted-foreground transition-colors hover:text-foreground xl:text-[13px]",
                   pathname === item.to && !item.hash && "text-foreground"
                 )}
               >
@@ -114,7 +114,7 @@ export default function SiteHeader() {
               aria-expanded={open}
               aria-controls="mobile-nav-drawer"
               onClick={() => setOpen((v) => !v)}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-border md:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-border lg:hidden"
             >
               {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -133,10 +133,12 @@ export default function SiteHeader() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 flex flex-col justify-center overflow-y-auto bg-background px-6 pt-24 pb-10 md:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-center overflow-y-auto bg-background px-6 pt-24 pb-10 lg:hidden"
           >
             <nav aria-label="Mobile navigation links" className="flex flex-col gap-1">
               {NAV.concat([
+                { label: "Delivery & Ordering", to: "/guides/delivery-and-ordering-guide" },
+                { label: "Guides", to: "/guides" },
                 { label: `Bag (${count})`, to: "/bag" },
                 { label: "Contact", to: "/contact" },
               ]).map((item, i) => (

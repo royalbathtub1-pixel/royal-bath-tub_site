@@ -28,7 +28,7 @@ import {
 const SHORTLIST_SLUGS = ["milano-corner", "aurora", "elite", "victoria", "luna"];
 const SHORTLIST = SHORTLIST_SLUGS.map((s) => DESIGNS.find((d) => d.slug === s)).filter(Boolean);
 
-export default function Studio() {
+export default function Studio({ showHeader = true, pageType = "home" } = {}) {
   const [slug, setSlug] = useState(SHORTLIST[0].slug);
   const [finish, setFinish] = useState("white");
   const [extraJets, setExtraJets] = useState(0);
@@ -86,21 +86,23 @@ export default function Studio() {
   const waHref = buildProductWhatsAppUrl(design, { finish, addons, extraJets }, 1);
 
   return (
-    <section id="studio" className="shell py-24 lg:py-36">
-      <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="eyebrow">04 · The studio</p>
-          <h2 className="mt-5 max-w-xl text-[clamp(2.2rem,4.4vw,4rem)] leading-[0.92]">
-            Configure it here.
-          </h2>
-        </div>
-        <p className="max-w-[330px] text-[14px] leading-relaxed text-muted-foreground">
-          Pick a mould and configure Jacuzzi options using the exact factory pricing and rules
-          from our catalogue.
-        </p>
-      </Reveal>
+    <section id="studio" className={cn("shell", showHeader ? "py-24 lg:py-36" : "pb-20 lg:pb-28")}>
+      {showHeader && (
+        <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="eyebrow">04 · The studio</p>
+            <h2 className="mt-5 max-w-xl text-[clamp(2.2rem,4.4vw,4rem)] leading-[0.92]">
+              Configure it here.
+            </h2>
+          </div>
+          <p className="max-w-[330px] text-[14px] leading-relaxed text-muted-foreground">
+            Pick a mould and configure Jacuzzi options using the exact factory pricing and rules
+            from our catalogue.
+          </p>
+        </Reveal>
+      )}
 
-      <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-8">
+      <div className={cn("grid gap-10 lg:grid-cols-12 lg:gap-8", showHeader && "mt-14")}>
         <div className="lg:col-span-7">
           <div className="relative overflow-hidden bg-secondary">
             <AnimatePresence mode="wait">
@@ -288,8 +290,8 @@ export default function Studio() {
                 rel="noopener noreferrer"
                 onClick={() =>
                   trackWhatsAppClick({
-                    buttonLocation: "homepage_studio",
-                    pageType: "home",
+                    buttonLocation: pageType === "home" ? "homepage_studio" : "studio_page",
+                    pageType,
                     itemCount: 1,
                     enquiryContext: design.slug,
                   })

@@ -17,6 +17,7 @@ export const SITEMAP_GUIDES = [
 export const SITEMAP_CORE_PAGES = [
   "/",
   "/designs",
+  "/studio",
   "/guides",
   "/bathtub-manufacturer-pakistan",
   "/contact",

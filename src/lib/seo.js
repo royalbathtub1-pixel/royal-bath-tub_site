@@ -57,6 +57,20 @@ export const NOINDEX = {
   meta: [{ name: "robots", content: "noindex, nofollow" }],
 };
 
+export function webSiteLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: BUSINESS.name,
+    alternateName: "RBT",
+    url: `${SITE_URL}/`,
+    publisher: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+  };
+}
+
 export function localBusinessLd() {
   return {
     "@context": "https://schema.org",

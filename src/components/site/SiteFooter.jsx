@@ -5,17 +5,17 @@ import { BUSINESS, TELEPHONE_HREF, TELEPHONE_NUMBER, waLink } from "@/lib/busine
 
 const EXPLORE = [
   { label: "Discover", to: "/" },
-  { label: "All designs", to: "/designs" },
-  { label: "Our story", to: "/about" },
-  { label: "The studio", to: "/", hash: "studio" },
-  { label: "Enquiry bag", to: "/bag" },
+  { label: "All Designs", to: "/designs" },
+  { label: "The Studio", to: "/studio" },
+  { label: "Our Story", to: "/about" },
+  { label: "Enquiry Bag", to: "/bag" },
 ];
 
 const SERVICE = [
-  { label: "Contact & Factory", to: "/contact" },
-  { label: "Bathtub Manufacturing", to: "/bathtub-manufacturer-pakistan" },
-  { label: "Jacuzzi Prices", to: "/guides/jacuzzi-prices-pakistan" },
+  { label: "Prices & Ordering", to: "/guides/jacuzzi-prices-pakistan" },
   { label: "Delivery & Ordering", to: "/guides/delivery-and-ordering-guide" },
+  { label: "Bathtub Manufacturing", to: "/bathtub-manufacturer-pakistan" },
+  { label: "Contact & Factory", to: "/contact" },
   { label: "Questions", to: "/faq" },
   { label: "All Guides", to: "/guides" },
 ];
