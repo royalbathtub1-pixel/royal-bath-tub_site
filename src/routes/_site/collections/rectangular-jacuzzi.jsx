@@ -9,9 +9,9 @@ const COLLECTION = getCollection("rectangular");
 export const Route = createFileRoute("/_site/collections/rectangular-jacuzzi")({
   head: () =>
     pageMeta({
-      title: "Rectangular Jacuzzi Tubs in Pakistan | 12 Straight Moulds",
+      title: "Rectangular Jacuzzis | Royal Bath Tub Pakistan",
       description:
-        "Browse all 12 rectangular Jacuzzi models from Royal Bath Tub Lahore, from 59 × 32 to 72 × 42 in. 4 standard base jets (up to 6), 1 HP motor, 3 mm acrylic, 20 working days delivery.",
+        "12 rectangular Jacuzzi moulds (59 × 32 to 72 × 42 in) with 4 base jets, 1 HP motor & 3 mm acrylic. Factory-direct in Lahore; 20 working days delivery.",
       path: COLLECTION.path,
       image: COLLECTION.image,
       imageAlt: "Royal Bath Tub rectangular Jacuzzi bathtub collection in Pakistan",

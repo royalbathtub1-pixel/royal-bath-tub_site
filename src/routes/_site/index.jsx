@@ -15,7 +15,7 @@ import JsonLd from "@/components/site/JsonLd";
 export const Route = createFileRoute("/_site/")({
   head: () => {
     const meta = pageMeta({
-      title: "Royal Bath Tub | Jacuzzi & Bathtub Manufacturer in Lahore, Pakistan",
+      title: "Royal Bath Tub | Jacuzzi & Bathtub Manufacturer",
       description:
         "Lahore bathtub & Jacuzzi manufacturer since 2009. 32 fixed moulds, 3 mm acrylic, 20 working days delivery across Pakistan. 2-year warranty, excluding motor.",
       path: "/",

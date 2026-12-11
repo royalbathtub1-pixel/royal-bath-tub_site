@@ -196,7 +196,11 @@ export function breadcrumbLd(items) {
       "@type": "ListItem",
       position: idx + 1,
       name: item.name,
-      item: toAbsoluteUrl(item.path),
+      item: {
+        "@type": "WebPage",
+        "@id": toAbsoluteUrl(item.path),
+        name: item.name,
+      },
     })),
   };
 }

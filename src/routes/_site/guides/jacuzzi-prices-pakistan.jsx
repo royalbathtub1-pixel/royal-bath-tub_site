@@ -9,7 +9,7 @@ import { pageMeta } from "@/lib/seo";
 export const Route = createFileRoute("/_site/guides/jacuzzi-prices-pakistan")({
   head: () =>
     pageMeta({
-      title: "Jacuzzi Prices in Pakistan | Factory-Direct Price List",
+      title: "Prices & Ordering | Royal Bath Tub",
       description:
         "Complete factory-direct price list for all 32 Royal Bath Tub bathtubs and Jacuzzis in Pakistan, plus optional accessory prices and WhatsApp ordering details.",
       path: "/guides/jacuzzi-prices-pakistan",
@@ -51,6 +51,7 @@ function PricesGuidePage() {
         },
       ]}
       related={[
+        { label: "Delivery & ordering guide", to: "/guides/delivery-and-ordering-guide" },
         { label: "Corner Jacuzzi guide", to: "/guides/corner-jacuzzi-buying-guide" },
         { label: "Accessories guide", to: "/guides/jacuzzi-accessories-add-ons-guide" },
         { label: "Browse designs", to: "/designs" },

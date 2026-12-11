@@ -273,6 +273,7 @@ export default function CollectionPage({
                   index={i}
                   listId={collection.slug}
                   listName={collection.name}
+                  headingTag="h2"
                 />
               </Reveal>
             ))}

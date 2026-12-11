@@ -8,7 +8,7 @@ export const Route = createFileRoute("/_site/guides/")({
     pageMeta({
       title: "Jacuzzi & Bathtub Buying Guides",
       description:
-        "Buying guides for Jacuzzis and freestanding bathtubs in Pakistan: current prices, dimensions, doorway clearance, accessories, delivery, and warranty from Royal Bath Tub.",
+        "Practical guides to Jacuzzi and bathtub prices, sizes, delivery, accessories and warranty in Pakistan.",
       path: "/guides",
     }),
   component: GuidesIndex,

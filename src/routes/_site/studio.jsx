@@ -36,9 +36,9 @@ const JOURNEY_STEPS = [
 export const Route = createFileRoute("/_site/studio")({
   head: () =>
     pageMeta({
-      title: "The Studio — Configure Your Bathtub or Jacuzzi",
+      title: "The Studio | Bathtub & Jacuzzi Configurator",
       description:
-        "Configure Royal Bath Tub moulds with live factory-direct PKR pricing, eligible finishes, extra jets, and accessories, then send your enquiry directly on WhatsApp.",
+        "Configure Royal Bath Tub models with live PKR pricing, eligible finishes, jets and accessories. Send your specification on WhatsApp.",
       path: "/studio",
     }),
   component: StudioPage,
@@ -53,6 +53,18 @@ function StudioPage() {
           { name: "The Studio", path: "/studio" },
         ])}
       />
+      <div className="shell pt-[96px] lg:pt-[116px]">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground"
+        >
+          <Link to="/" className="transition-colors hover:text-foreground">
+            Home
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="text-foreground">The Studio</span>
+        </nav>
+      </div>
       <PageIntro
         eyebrow="The studio"
         title="Configure your bathtub or Jacuzzi."

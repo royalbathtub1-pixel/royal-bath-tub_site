@@ -83,6 +83,7 @@ function FaqPage() {
       />
 
       <div className="shell pb-24 lg:pb-32">
+        <h2 className="sr-only">Frequently asked questions</h2>
         <Accordion type="single" collapsible className="max-w-[840px]">
           {FAQS.map((f, i) => (
             <AccordionItem

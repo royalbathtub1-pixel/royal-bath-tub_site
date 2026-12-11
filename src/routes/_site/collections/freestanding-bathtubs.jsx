@@ -9,9 +9,9 @@ const COLLECTION = getCollection("freestanding");
 export const Route = createFileRoute("/_site/collections/freestanding-bathtubs")({
   head: () =>
     pageMeta({
-      title: "Freestanding Bathtubs in Pakistan | Victoria, Pearl, Swan & Luna",
+      title: "Freestanding Bathtubs | Royal Bath Tub",
       description:
-        "Browse all 4 freestanding bathtubs from Royal Bath Tub Lahore: soaking-only models (Victoria, Pearl, Swan) and the 4-jet Luna Jacuzzi. 3 mm acrylic, 20 working days delivery.",
+        "4 freestanding moulds in 3 mm acrylic: soaking-only Victoria, Pearl & Swan plus the 4-jet Luna Jacuzzi. Lahore factory-direct; 20 working days delivery.",
       path: COLLECTION.path,
       image: COLLECTION.image,
       imageAlt: "Royal Bath Tub freestanding acrylic bathtub collection in Pakistan",

@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import PageIntro from "@/components/site/PageIntro";
 import DesignCard from "@/components/site/DesignCard";
 import Reveal from "@/components/site/Reveal";
 import { COLLECTIONS, DESIGNS, getCollection } from "@/lib/designs";
 import { BUSINESS } from "@/lib/business";
 import { cn } from "@/lib/utils";
-import { pageMeta, itemListLd } from "@/lib/seo";
+import { pageMeta, itemListLd, breadcrumbLd } from "@/lib/seo";
 import { trackViewItemList } from "@/lib/analytics";
 import JsonLd from "@/components/site/JsonLd";
 
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/_site/designs/")({
   },
   head: () =>
     pageMeta({
-      title: "Jacuzzi & Bathtub Designs | Factory-Direct Catalogue",
+      title: "Bathtub & Jacuzzi Designs | Royal Bath Tub",
       description:
         "Freestanding bathtubs, corner Jacuzzis, and rectangular Jacuzzis. Filter by collection, type, size, and price in PKR across all 32 active moulds.",
       path: "/designs",
@@ -134,6 +134,24 @@ function DesignsPage() {
   return (
     <>
       <JsonLd data={itemListLd(DESIGNS)} />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Designs", path: "/designs" },
+        ])}
+      />
+      <div className="shell pt-[96px] lg:pt-[116px]">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground"
+        >
+          <Link to="/" className="transition-colors hover:text-foreground">
+            Home
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="text-foreground">Designs</span>
+        </nav>
+      </div>
       <PageIntro
         eyebrow="The catalogue"
         title={active ? active.name : "32 active moulds."}
@@ -145,6 +163,25 @@ function DesignsPage() {
       />
 
       <div className="shell">
+        <div className="mb-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-muted-foreground">
+          <span className="meta">Collections</span>
+          {COLLECTIONS.map((c) => (
+            <Link
+              key={c.slug}
+              to={c.path}
+              className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
+            >
+              {c.name} ({c.moulds})
+            </Link>
+          ))}
+          <Link
+            to="/guides/jacuzzi-prices-pakistan"
+            className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
+          >
+            Prices &amp; Ordering
+          </Link>
+        </div>
+
         <div className="flex flex-col gap-6 border-y border-border py-6 lg:flex-row lg:items-center lg:justify-between">
           <input
             aria-label="Search designs by name"
@@ -237,7 +274,7 @@ function DesignsPage() {
           <div className="grid gap-x-6 gap-y-14 pb-24 sm:grid-cols-2 lg:grid-cols-3 lg:pb-32">
             {results.map((design, i) => (
               <Reveal key={design.slug} delay={(i % 3) * 0.05} className={cn(i % 2 === 1 && "sm:mt-10")}>
-                <DesignCard design={design} index={i} listId="all_designs" listName="All Designs" />
+                <DesignCard design={design} index={i} listId="all_designs" listName="All Designs" headingTag="h2" />
               </Reveal>
             ))}
           </div>

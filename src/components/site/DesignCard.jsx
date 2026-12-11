@@ -5,8 +5,9 @@ import { useProductImages } from "@/lib/product-images-context";
 import { resolveProductImage } from "@/lib/product-images";
 import { trackSelectItem } from "@/lib/analytics";
 
-export default function DesignCard({ design, index, listId, listName }) {
+export default function DesignCard({ design, index, listId, listName, headingTag = "h3" }) {
   const { src, alt } = resolveProductImage(useProductImages(), design.slug);
+  const Heading = headingTag;
   return (
     <Link
       to="/designs/$slug"
@@ -36,7 +37,7 @@ export default function DesignCard({ design, index, listId, listName }) {
 
       <div className="mt-4 flex items-start justify-between gap-4 border-t border-border pt-4">
         <div>
-          <h3 className="text-[17px] font-medium tracking-[-0.02em]">{design.name}</h3>
+          <Heading className="text-[17px] font-medium tracking-[-0.02em]">{design.name}</Heading>
           <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
             {design.dims}
             {design.jets > 0 ? ` · ${design.jets} jets` : " · Soaking"}

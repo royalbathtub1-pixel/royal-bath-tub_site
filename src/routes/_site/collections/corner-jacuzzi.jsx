@@ -9,9 +9,9 @@ const COLLECTION = getCollection("corner");
 export const Route = createFileRoute("/_site/collections/corner-jacuzzi")({
   head: () =>
     pageMeta({
-      title: "Corner Jacuzzi Tubs in Pakistan | 16 Factory-Direct Moulds",
+      title: "Corner Jacuzzi | Royal Bath Tub Pakistan",
       description:
-        "Browse all 16 corner Jacuzzi models from Royal Bath Tub Lahore, from 40 × 40 to 63 × 63 in. 4 standard base jets (up to 6), 1 HP motor, 3 mm acrylic, 20 working days delivery.",
+        "16 corner Jacuzzi moulds (40 × 40 to 63 × 63 in) with 4 base jets, 1 HP motor & 3 mm acrylic. Factory-direct in Lahore; 20 working days delivery.",
       path: COLLECTION.path,
       image: COLLECTION.image,
       imageAlt: "Royal Bath Tub corner Jacuzzi bathtub collection in Pakistan",

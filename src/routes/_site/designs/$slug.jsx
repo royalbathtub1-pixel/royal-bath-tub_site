@@ -20,7 +20,7 @@ import { useCart } from "@/lib/cart";
 import { cn } from "@/lib/utils";
 import { useProductImages } from "@/lib/product-images-context";
 import { resolveProductImage } from "@/lib/product-images";
-import { pageMeta, productLd } from "@/lib/seo";
+import { pageMeta, productLd, breadcrumbLd } from "@/lib/seo";
 import { BUSINESS } from "@/lib/business";
 import { buildProductWhatsAppUrl, formatProductOrderText } from "@/lib/whatsapp";
 import {
@@ -60,9 +60,13 @@ export const Route = createFileRoute("/_site/designs/$slug")({
         noindex: true,
       });
     }
+    const typeLabel = design.name.toLowerCase().includes("corner") ? "Jacuzzi" : design.collectionName;
+    const metaDescription = design.isJacuzzi
+      ? `${design.name} ${typeLabel} (${design.dims}) at ${pkr(design.price)} with ${design.baseJets} base jets${design.pillows > 0 ? ` and ${design.pillows} pillow${design.pillows > 1 ? "s" : ""}` : ""}. Factory-direct in Lahore.`
+      : `${design.name} freestanding soaking bathtub (${design.dims}) at ${pkr(design.price)}. Cast in ${BUSINESS.sheetThickness} acrylic on a stainless steel frame in Lahore.`;
     return pageMeta({
       title: `${design.name} — ${design.collectionName}`,
-      description: `${design.tagline} Dimensions: ${design.dims}. Factory-direct from Royal Bath Tub Lahore.`,
+      description: metaDescription,
       path: `/designs/${params.slug}`,
       image: design.image,
     });
@@ -162,11 +166,23 @@ function DesignPage() {
   return (
     <>
       <JsonLd data={productLd(design)} />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Designs", path: "/designs" },
+          { name: design.collectionName, path: collectionPath(design.collection) },
+          { name: design.name, path: `/designs/${design.slug}` },
+        ])}
+      />
       <div className="shell pt-[96px] lg:pt-[116px]">
         <nav
           aria-label="Breadcrumb"
           className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground"
         >
+          <Link to="/" className="transition-colors hover:text-foreground">
+            Home
+          </Link>
+          <span aria-hidden="true">/</span>
           <Link to="/designs" className="transition-colors hover:text-foreground">
             Designs
           </Link>
@@ -530,6 +546,13 @@ function DesignPage() {
                   className="text-[12px] uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground"
                 >
                   Ask a question
+                </Link>
+                <span className="text-muted-foreground/40">·</span>
+                <Link
+                  to="/guides/jacuzzi-prices-pakistan"
+                  className="text-[12px] uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Prices &amp; ordering
                 </Link>
                 <span className="text-muted-foreground/40">·</span>
                 <Link

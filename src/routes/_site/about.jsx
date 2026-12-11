@@ -10,7 +10,7 @@ import { BUSINESS } from "@/lib/business";
 export const Route = createFileRoute("/_site/about")({
   head: () =>
     pageMeta({
-      title: "About Royal Bath Tub | Jacuzzi & Bathtub Manufacturer in Lahore",
+      title: "About Royal Bath Tub | Lahore Manufacturer",
       description:
         "Established in 2009, Royal Bath Tub manufactures 32 fixed-mould bathtub and Jacuzzi designs in Lahore, with 3 mm acrylic and delivery across Pakistan.",
       path: "/about",
