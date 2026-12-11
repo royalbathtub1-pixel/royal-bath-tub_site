@@ -7,7 +7,13 @@ import JsonLd from "@/components/site/JsonLd";
 import { COLLECTIONS, DESIGNS, getCollection } from "@/lib/designs";
 import { BUSINESS } from "@/lib/business";
 import { pkr } from "@/lib/format";
-import { breadcrumbLd, itemListLd } from "@/lib/seo";
+import { breadcrumbLd, collectionPageLd, faqPageLd } from "@/lib/seo";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { trackViewItemList } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
@@ -74,7 +80,14 @@ function inPrice(d, value) {
   return true;
 }
 
-export default function CollectionPage({ collectionSlug, editorialIntro, highlights }) {
+export default function CollectionPage({
+  collectionSlug,
+  editorialIntro,
+  highlights,
+  editorialSections,
+  faqs,
+  guideLinks,
+}) {
   const collection = getCollection(collectionSlug);
   const collectionDesigns = useMemo(
     () => DESIGNS.filter((d) => d.collection === collectionSlug),
@@ -126,7 +139,16 @@ export default function CollectionPage({ collectionSlug, editorialIntro, highlig
   return (
     <>
       <JsonLd data={breadcrumbs} />
-      <JsonLd data={itemListLd(collectionDesigns)} />
+      <JsonLd
+        data={collectionPageLd({
+          name: collection.name,
+          description: editorialIntro || collection.blurb,
+          path: collection.path,
+          image: collection.image,
+          items: collectionDesigns,
+        })}
+      />
+      {faqs && faqs.length > 0 && <JsonLd data={faqPageLd(faqs)} />}
 
       <div className="shell pt-[96px] lg:pt-[116px]">
         <nav
@@ -255,6 +277,73 @@ export default function CollectionPage({ collectionSlug, editorialIntro, highlig
               </Reveal>
             ))}
           </div>
+        )}
+
+        {editorialSections && editorialSections.length > 0 && (
+          <section className="border-t border-border py-16 lg:py-20">
+            <div className="grid gap-10 md:grid-cols-2 lg:gap-12">
+              {editorialSections.map((sec) => (
+                <div key={sec.h} className="space-y-3">
+                  <h2 className="text-[19px] font-medium tracking-[-0.02em]">{sec.h}</h2>
+                  {sec.p.map((para, idx) => (
+                    <p
+                      key={idx}
+                      className="text-[14.5px] leading-[1.8] text-muted-foreground"
+                    >
+                      {para}
+                    </p>
+                  ))}
+                  {sec.links && sec.links.length > 0 && (
+                    <div className="flex flex-wrap gap-x-4 gap-y-2 pt-1 text-[13px]">
+                      {sec.links.map((lnk) => (
+                        <Link
+                          key={lnk.to}
+                          to={lnk.to}
+                          className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
+                        >
+                          {lnk.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {guideLinks && guideLinks.length > 0 && (
+              <div className="mt-12 border-t border-border pt-8">
+                <p className="meta">Related guides &amp; factory ordering</p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  {guideLinks.map((g) => (
+                    <Link key={g.to} to={g.to} className="btn btn-outline">
+                      {g.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+        )}
+
+        {faqs && faqs.length > 0 && (
+          <section className="border-t border-border py-16 lg:py-20">
+            <p className="eyebrow">Frequently asked questions</p>
+            <h2 className="mt-4 max-w-[24ch] text-[clamp(1.7rem,3vw,2.4rem)] leading-[1.02]">
+              {collection.name} buying answers.
+            </h2>
+            <Accordion type="single" collapsible className="mt-8 max-w-[860px]">
+              {faqs.map((f, i) => (
+                <AccordionItem key={f.q} value={`col-faq-${i}`} className="border-b border-border">
+                  <AccordionTrigger className="py-5 text-left text-[15.5px] tracking-[-0.01em] hover:no-underline">
+                    {f.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-5 text-[14px] leading-[1.8] text-muted-foreground">
+                    {f.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </section>
         )}
 
         <div className="border-t border-border py-14">

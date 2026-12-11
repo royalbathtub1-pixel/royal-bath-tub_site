@@ -115,6 +115,39 @@ export function itemListLd(items) {
   };
 }
 
+export function collectionPageLd({ name, description, path, image, items }) {
+  const url = toAbsoluteUrl(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}#collection`,
+    name,
+    description,
+    url,
+    image: image ? toAbsoluteUrl(image) : undefined,
+    isPartOf: {
+      "@type": "WebSite",
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+    },
+    publisher: {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: BUSINESS.name,
+    },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: items.length,
+      itemListElement: items.map((d, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: d.name,
+        url: `${SITE_URL}/designs/${d.slug}`,
+      })),
+    },
+  };
+}
+
 export function productLd(design) {
   return {
     "@context": "https://schema.org",

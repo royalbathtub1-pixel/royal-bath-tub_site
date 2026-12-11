@@ -18,6 +18,11 @@ export default function DesignCard({ design, index, listId, listName }) {
         <Image
           src={src}
           alt={alt || design.name}
+          width={800}
+          height={1000}
+          loading={index < 3 ? "eager" : "lazy"}
+          decoding="async"
+          fetchPriority={index === 0 ? "high" : undefined}
           className="aspect-[4/5] w-full object-cover transition-transform group-hover:scale-[1.045]"
           style={{ transitionDuration: "1100ms", transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)" }}
         />

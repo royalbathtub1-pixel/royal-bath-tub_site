@@ -23,7 +23,7 @@ import {
   formatBagOrderText,
   formatProductOrderText,
 } from "@/lib/whatsapp";
-import { localBusinessLd, pageMeta, productLd } from "@/lib/seo";
+import { collectionPageLd, localBusinessLd, pageMeta, productLd } from "@/lib/seo";
 import { serializeJsonLd } from "@/components/site/JsonLd";
 import { buildSitemapXml } from "@/routes/sitemap[.]xml";
 import { resolveLeakedSitePath } from "@/routes/_site.$";
@@ -258,6 +258,20 @@ describe("SEO, structured data & content hygiene", () => {
 
     const bagMeta = pageMeta({ title: "Bag", description: "Bag", path: "/bag", noindex: true });
     expect(bagMeta.meta.some((m) => m.name === "robots" && m.content === "noindex, nofollow")).toBe(true);
+
+    const cornerCol = COLLECTIONS.find((c) => c.slug === "corner");
+    const cornerItems = DESIGNS.filter((d) => d.collection === "corner");
+    const colLd = collectionPageLd({
+      name: cornerCol.name,
+      description: cornerCol.blurb,
+      path: cornerCol.path,
+      image: cornerCol.image,
+      items: cornerItems,
+    });
+    expect(colLd["@type"]).toBe("CollectionPage");
+    expect(colLd.mainEntity["@type"]).toBe("ItemList");
+    expect(colLd.mainEntity.numberOfItems).toBe(16);
+    expect(colLd.publisher["@id"]).toBe("https://www.royalbathtub.com/#organization");
   });
 
   it("contains no forbidden phone numbers, 50% discount, 6 mm, 10-15 days, or installation promises in src/public", () => {
